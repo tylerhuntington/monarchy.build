@@ -620,6 +620,7 @@ summary:focus-visible {
   margin: 24px 0 10px;
 }
 .heading-link {
+  scroll-margin-top: inherit;
   color: inherit !important;
   text-decoration: none !important;
 }

@@ -45,9 +45,11 @@ async function CodeBlock({ children }: { children?: ReactNode }) {
 export function Markdown({
   body,
   sourcePath,
+  previousHeadingIds,
 }: {
   body: string;
   sourcePath: string;
+  previousHeadingIds?: Record<string, string>;
 }) {
   const seen = new Map<string, number>();
   function heading(level: 2 | 3 | 4 | 5 | 6, children: ReactNode) {
@@ -58,7 +60,7 @@ export function Markdown({
     const Tag = `h${level}` as "h2";
     return (
       <Tag id={id}>
-        <a className="heading-link" href={`#${id}`}>
+        <a id={previousHeadingIds?.[id]} className="heading-link" href={`#${id}`}>
           {children}
         </a>
       </Tag>

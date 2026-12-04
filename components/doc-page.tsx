@@ -23,7 +23,11 @@ export function DocPage({ doc }: { doc: Doc }) {
             · {doc.sourceRevision.slice(0, 7)} <ArrowUpRight size={11} />
           </a>
         </header>
-        <Markdown body={doc.body} sourcePath={doc.sourcePath} />
+        <Markdown
+          body={doc.body}
+          sourcePath={doc.sourcePath}
+          previousHeadingIds={doc.previousHeadingIds}
+        />
         <nav className="doc-pagination" aria-label="Previous and next guide">
           {previous && (
             <Link href={href(previous.slug)}>

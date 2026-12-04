@@ -11,6 +11,7 @@ export interface Doc {
   kind: "imported" | "adapted" | "authored";
   body: string;
   toc: DocHeading[];
+  previousHeadingIds?: Record<string, string>;
   sourcePath: string;
   sourceRevision: string;
   sourceUrl: string;

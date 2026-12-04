@@ -3,10 +3,51 @@
 Choose your app below. Select **Copy prompt** and send it as your first message.
 The agent prepares the Queen’s working files and runs the check for you.
 
-[T3 Code](#t3-code) · [Conductor](#conductor) · [Orca](#orca) · [Codex](#codex) · [Claude Desktop](#claude-desktop)
+[Claude Desktop](#claude-desktop) · [Codex Desktop](#codex-desktop) · [T3 Code](#t3-code) · [Conductor Local](#conductor-local) · [Conductor Cloud](#conductor-cloud) · [Orca](#orca)
 
 Use a signed-in coding agent with shell access, Git, and Python 3.9 or later
 on macOS or Linux. A fresh checkout also needs access to GitHub.
+
+## Claude Desktop
+
+Open **Code**, choose a **Local** environment, and use **Open folder…** to pick
+an empty folder or your Monarchy checkout. Paste this into the **Code prompt
+box**. [Claude Desktop setup](https://code.claude.com/docs/en/desktop-quickstart)
+
+```prompt
+Prepare Monarchy in this local Claude Code session. Work in the folder
+I selected. Use the Monarchy checkout if it’s here. Otherwise clone
+https://github.com/tylerhuntington/monarchy.git into a new monarchy
+subfolder of the empty folder.
+
+Read the toolkit’s AGENTS.md, roles/queen.md and docs/quickstart.md.
+Create .monarchy/court.json and .monarchy/leadership.md from the templates
+only if missing. From the toolkit root, run
+python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Tell me the checkout path and the actual result here. If it passed, ask
+for my first task. Keep setup in this Code conversation.
+```
+
+## Codex Desktop
+
+In the Codex desktop app, start a local chat in an empty folder or your Monarchy checkout. Paste this
+as the **first message**. The same prompt works in an interactive Codex CLI
+session opened in that folder. [Codex setup](https://github.com/openai/codex#quickstart)
+
+```prompt
+Set up Monarchy in the folder open in this Codex session. Reuse an existing
+Monarchy checkout here, or clone https://github.com/tylerhuntington/monarchy.git
+into a new monarchy subfolder in the empty folder I selected.
+
+Read AGENTS.md, roles/queen.md and docs/quickstart.md in the toolkit.
+Create the missing .monarchy/court.json and .monarchy/leadership.md from
+the supplied templates. Keep any existing records. From the toolkit root,
+run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Give me the checkout path and actual result in this chat. If it passed,
+ask what I’d like the Queen to work on first.
+```
 
 ## T3 Code
 
@@ -28,23 +69,65 @@ Tell me where the checkout is and what the check actually returned. If it
 passed, ask what project I’d like help with. Keep setup in this thread.
 ```
 
-## Conductor
+## Conductor Local
 
-In Conductor Cloud, press **⌘N**, pick the Monarchy repository or your fork, and
-paste this as the **first task** in the new workspace. [Conductor Cloud setup](https://www.conductor.build/docs/cloud/getting-started)
+On your Mac, use **Open GitHub project** to add `tylerhuntington/monarchy`,
+or **Open project** to select your existing clone. In the local workspace
+Conductor creates, paste this as the **first message in an agent chat**.
+[Local workspace setup](https://www.conductor.build/docs/first-workspace)
 
 ```prompt
-Prepare this Conductor Cloud workspace for the Queen. Work in the Monarchy
-checkout on the Cloud Computer. Read AGENTS.md, roles/queen.md and
-docs/quickstart.md there. Create the missing .monarchy/court.json and
-.monarchy/leadership.md from the templates, keeping existing records intact.
+Set up Monarchy for me in this Conductor Local chat. Check that
+CONDUCTOR_IS_LOCAL is 1 before creating files. If it is 0, point me to
+the Cloud recipe instead. Work in the Monarchy worktree at
+CONDUCTOR_WORKSPACE_PATH. Leave my original checkout untouched.
+
+Read AGENTS.md and roles/queen.md here. Create .monarchy/ and copy
+examples/court.json to .monarchy/court.json and templates/leadership.md
+to .monarchy/leadership.md only where the destination is missing.
 Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
 
-Report the actual result in this chat. If it passed, ask which project
-and read-only task I want to start with. Once I answer, follow this
-checkout’s configuration and runtime guides to register the sessions and
-deliver that task for me. Ask me here for any required owner decisions.
+Tell me the worktree path and the actual result. If it passed, ask which
+local project and read-only task I want to start with. Use Conductor’s
+local workspace and chat controls for any delegation I authorize, and
+bring the result back here.
 ```
+
+Local workspaces have their own working files. Conductor can coordinate local
+agents through the app. Monarchy’s CLI for tracking assignments and delivering
+them to other sessions runs against Conductor Cloud.
+[Local agent controls](https://www.conductor.build/changelog/0.95.0-agents-that-manage-your-local-workspaces) · [Monarchy’s Conductor integration](https://github.com/tylerhuntington/monarchy/blob/2f67b31eb5c0a5f63539d1de29e1a933a9ace4fe/docs/conductor.md)
+
+## Conductor Cloud
+
+In your Cloud organization, press **⌘N**, choose the Monarchy repository or
+your fork, and paste this as the **first task in the new repository workspace**.
+If the repository is missing from the picker, add it to the Cloud Computer
+and wait for its build to finish. [Cloud onboarding](https://www.conductor.build/docs/cloud/getting-started) · [Cloud Computer setup](https://www.conductor.build/docs/cloud/cloud-computer)
+
+```prompt
+Set up Monarchy for me in this Conductor Cloud chat. Check that
+CONDUCTOR_IS_LOCAL is 0 before creating files. If it is 1, point me to
+the Local recipe instead. Work in the Linux checkout at
+CONDUCTOR_WORKSPACE_PATH. Run the setup there so the Queen’s records
+stay with this cloud workspace.
+
+Read AGENTS.md and roles/queen.md here. Create .monarchy/ and copy
+examples/court.json to .monarchy/court.json and templates/leadership.md
+to .monarchy/leadership.md only where the destination is missing.
+Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Report the actual result here. If it passed, ask which project and
+read-only task I want. After I answer, follow this checkout’s
+docs/conductor.md and docs/runtime.md. Confirm the required settings
+with me, verify the Secretary and task sessions, then have the Secretary
+deliver the assignment and bring the checked result back to this chat.
+If the CLI cannot reach a required session, tell me which step is blocked.
+```
+
+The workspace’s **Cloud terminal** uses the same Linux checkout as the agent.
+If you sync files to your Mac, that copy updates from the cloud in one
+direction. [Cloud workspace guide](https://www.conductor.build/docs/cloud/working-with-cloud-workspaces) · [Workspace variables](https://www.conductor.build/docs/cloud/environment-variables)
 
 ## Orca
 
@@ -64,47 +147,6 @@ python3 -B bin/monarchy.py check --court .monarchy/court.json.
 
 Reply here with the checkout path and actual result. If it passed, ask
 which project I want to work on. Keep setup in this workspace session.
-```
-
-## Codex
-
-Start a local Codex chat in an empty folder or your Monarchy checkout. Paste this
-as the **first message**. The same prompt works in an interactive Codex CLI
-session opened in that folder. [Codex setup](https://github.com/openai/codex#quickstart)
-
-```prompt
-Set up Monarchy in the folder open in this Codex session. Reuse an existing
-Monarchy checkout here, or clone https://github.com/tylerhuntington/monarchy.git
-into a new monarchy subfolder in the empty folder I selected.
-
-Read AGENTS.md, roles/queen.md and docs/quickstart.md in the toolkit.
-Create the missing .monarchy/court.json and .monarchy/leadership.md from
-the supplied templates. Keep any existing records. From the toolkit root,
-run python3 -B bin/monarchy.py check --court .monarchy/court.json.
-
-Give me the checkout path and actual result in this chat. If it passed,
-ask what I’d like the Queen to work on first.
-```
-
-## Claude Desktop
-
-Open **Code**, choose a **Local** environment, and use **Open folder…** to pick
-an empty folder or your Monarchy checkout. Paste this into the **Code prompt
-box**. [Claude Desktop setup](https://code.claude.com/docs/en/desktop-quickstart)
-
-```prompt
-Prepare Monarchy in this local Claude Code session. Work in the folder
-I selected. Use the Monarchy checkout if it’s here. Otherwise clone
-https://github.com/tylerhuntington/monarchy.git into a new monarchy
-subfolder of the empty folder.
-
-Read the toolkit’s AGENTS.md, roles/queen.md and docs/quickstart.md.
-Create .monarchy/court.json and .monarchy/leadership.md from the templates
-only if missing. From the toolkit root, run
-python3 -B bin/monarchy.py check --court .monarchy/court.json.
-
-Tell me the checkout path and the actual result here. If it passed, ask
-for my first task. Keep setup in this Code conversation.
 ```
 
 ## Give the Queen her first brief

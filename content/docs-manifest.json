@@ -50,11 +50,15 @@
     {
       "slug": "agent-environments",
       "title": "Start Monarchy in your coding app",
-      "description": "Paste one setup prompt into T3 Code, Conductor, Orca, Codex or Claude Desktop.",
+      "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor Local, Conductor Cloud or Orca.",
+      "previousHeadingIds": {
+        "codex-desktop": "codex",
+        "conductor-cloud": "conductor"
+      },
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "AGENTS.md",
-      "sha256": "4f5513305f17fddf2559c34a0c511c9ec8c1a34ee15084cad28713c8a30ae260",
+      "sha256": "c7becf74d756534227172aff0a226801b9a15e4700c2c41c544a3c958e7f5295",
       "sourceSha256": "4fbd5a1f6c917c651eec44ddc5032d9aae402aee3fbaf64a6f223ef62c77ca25",
       "derivedFrom": [
         {
@@ -76,6 +80,10 @@
         {
           "path": "docs/runtime.md",
           "sha256": "e767fc88b090be2e6aa80d8a1e2b93920c69d0cd79f41dd0bf8ddcf3ec716601"
+        },
+        {
+          "path": "docs/conductor.md",
+          "sha256": "9f14529dace44e8d9d8326e956f0b963cf1f17395bb7c349c8db97b84a4f74b7"
         }
       ]
     },
