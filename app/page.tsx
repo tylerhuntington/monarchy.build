@@ -33,7 +33,7 @@ export default function Home() {
               Royal orchestration for coding agents
             </div>
             <h1 id="hero-heading">Rule agent empires.</h1>
-            <p className="hero-description">The Crown is at your service.</p>
+            <p className="hero-description">Let the Crown manage the chaos.</p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/docs/quickstart/">
                 Get started <ArrowRight size={16} />
