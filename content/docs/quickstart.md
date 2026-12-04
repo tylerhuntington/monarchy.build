@@ -4,6 +4,9 @@ Start with one conversation and one task. Set up the Queen in Conductor cloud,
 then ask for a read-only investigation. The result should come back to her
 without you coordinating the 00-Agents.
 
+For a first session in T3 Code, Conductor, Orca, Codex or Claude Desktop,
+follow [Start Monarchy in your coding app](/docs/agent-environments).
+
 You need Python 3.9 or later on macOS or Linux, plus Bash and jq for the upstream
 compatibility test. Live work also needs the Conductor CLI with access to your
 cloud sessions. GitHub PR reads need an authenticated `gh` CLI. Choose an agent

@@ -38,12 +38,44 @@
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/quickstart.md",
-      "sha256": "73d606f6ce9b5c03a46671b29c619049b664311e5387ff930f18813c07e367dd",
+      "sha256": "b3138e0acc44cb1b80f2e1d30b45e22cb2cc82dcbe619aa83437224af12e8c5c",
       "sourceSha256": "11b42e1b70160699c8fca96376ddb9badf424d85857a304714340e969f5a916a",
       "derivedFrom": [
         {
           "path": "docs/quickstart.md",
           "sha256": "11b42e1b70160699c8fca96376ddb9badf424d85857a304714340e969f5a916a"
+        }
+      ]
+    },
+    {
+      "slug": "agent-environments",
+      "title": "Start Monarchy in your coding app",
+      "description": "Open the toolkit in T3 Code, Conductor, Orca, Codex or Claude Desktop and give the Queen a first brief.",
+      "section": "Start here",
+      "kind": "authored",
+      "sourcePath": "AGENTS.md",
+      "sha256": "45238dc3bd20e55a2769d35327bf7ed5665d73b4c3c22a82ca7572c230c3e0af",
+      "sourceSha256": "4fbd5a1f6c917c651eec44ddc5032d9aae402aee3fbaf64a6f223ef62c77ca25",
+      "derivedFrom": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "4fbd5a1f6c917c651eec44ddc5032d9aae402aee3fbaf64a6f223ef62c77ca25"
+        },
+        {
+          "path": "roles/queen.md",
+          "sha256": "0f463a00239bf45bb146b7730f4f49fa81a425363d1bd9431d917fc9b7c49871"
+        },
+        {
+          "path": "docs/quickstart.md",
+          "sha256": "11b42e1b70160699c8fca96376ddb9badf424d85857a304714340e969f5a916a"
+        },
+        {
+          "path": "examples/court.json",
+          "sha256": "711a8e2188c1dd40d9b68839dff69fd5bcdcdec1048600803567263d441a33e4"
+        },
+        {
+          "path": "docs/runtime.md",
+          "sha256": "e767fc88b090be2e6aa80d8a1e2b93920c69d0cd79f41dd0bf8ddcf3ec716601"
         }
       ]
     },
