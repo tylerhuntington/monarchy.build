@@ -32,11 +32,7 @@ export default function Home() {
               <Crown size={14} />
               Royal orchestration for coding agents
             </div>
-            <h1 id="hero-heading">
-              Run agent fleets
-              <br />
-              from a single thread.
-            </h1>
+            <h1 id="hero-heading">Rule Agent Empires.</h1>
             <p className="hero-description">
               Let the Crown rule the masses, so you can rule the vibes.
             </p>
