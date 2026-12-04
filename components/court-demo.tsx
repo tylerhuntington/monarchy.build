@@ -49,18 +49,18 @@ const scenarios = [
   },
   {
     id: "handoff",
-    label: "Pass the Crown",
-    request: "Pick this up in a fresh session.",
-    queen: "Same request. Fresh context.",
-    secretary: "Prepare the handoff. Verify the successor.",
+    label: "Passing the Crown",
+    request: "Once the export tests pass, let me choose the CSV format.",
+    queen: "Save the test results and the open question.",
+    secretary: "Arrange the next Queen’s session.",
     agents: [
-      { name: "00-records", job: "Preserve the evidence" },
-      { name: "00-audit", job: "Check unfinished work" },
+      { name: "00-records", job: "Save the test report" },
+      { name: "00-audit", job: "Check the export branch" },
       { name: "00-review", job: "Verify the handoff" },
     ],
     result:
-      "The handoff is checked and the successor has accepted ownership. Your open decisions are still open.",
-    note: "A supervised handoff keeps ownership clear. It doesn’t grant new authority.",
+      "I’ve checked the passing tests and taken over the export. Should the CSV include a header row?",
+    note: "The Secretary used your existing handoff approval. The file format is still your call.",
     receipt: "Handoff checked · ownership accepted",
   },
 ] as const;

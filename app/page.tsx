@@ -101,11 +101,12 @@ export default function Home() {
               <br /> Same fleet.
             </h2>
             <p>
-              Even Queens run out of context. A checked handoff carries the
-              goal, your decisions, and unfinished work into the next session.
+              When the Queen needs a fresh session, the Secretary arranges the
+              handoff. The next Queen checks what’s done and what’s still open,
+              so you can skip the recap.
             </p>
             <Link href="/docs/succession/">
-              Pass the Crown <ArrowRight size={14} />
+              Passing the Crown <ArrowRight size={14} />
             </Link>
           </article>
         </section>

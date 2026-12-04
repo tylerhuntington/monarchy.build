@@ -2,7 +2,9 @@
 
 The observer gives the Secretary a current view of registered task sessions and
 pull requests. It reads Conductor and GitHub, then prints JSON. It never launches
-agents, sends messages, changes a PR, or decides that a task is done.
+agents, sends messages, changes a PR, or decides that a task is done. The
+Secretary checks what changed and follows up with the assigned 00-Agent when
+needed. You can ask the Queen for an update in your existing conversation.
 
 This observer is separate from [the Monarchy runtime](runtime.md). Its JSON watch
 list and baseline do not replace the runtime's SQLite journal of assignments,
@@ -51,10 +53,10 @@ one exists. Keep every field; unknown fields are rejected to catch typos.
 `stage`, `brief`, and `endpoint` must contain text. The observer retains their
 identity but doesn't open the brief or verify the endpoint.
 
-This is a watch list, not an ownership grant. Before changing `session_id`,
-complete the supervised handoff and retain its evidence. The observer checks the
-session's native session and workspace IDs. It does not establish that the
-workspace belongs to `repo`; verify that binding when registering the task.
+The Secretary updates `session_id` only after it has verified the handoff and
+retained the evidence. Updating the watch list alone cannot transfer ownership.
+The observer checks the native session and workspace IDs. The Secretary verifies
+that the workspace belongs to `repo` when registering the task.
 
 ## Check once
 

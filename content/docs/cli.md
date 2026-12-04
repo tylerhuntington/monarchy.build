@@ -5,8 +5,9 @@ journal and explicitly delivers work. The observer reads session and PR status.
 Neither starts a background service.
 
 Run these commands from the cloned Monarchy repository, with Python 3.9 or later.
-Replace `/path/to/private/court.db` with a path outside the checkout. For a first
-assignment, follow [Run your fleet](/docs/runtime) before using this reference.
+Replace `/path/to/private/court.db` with a path outside the checkout. To give the
+Queen a first assignment, follow [Build your fleet](/docs/quickstart). For a
+worked example of the commands the team uses, see [Run your fleet](/docs/runtime).
 
 ## Orchestration runtime
 

@@ -1,11 +1,12 @@
 # Build your fleet
 
-Start with one conversation and one task. Set up the Queen in Conductor cloud,
-then ask for a read-only investigation. The result should come back to her
-without you coordinating the 00-Agents.
+Start with one conversation and one task. [Copy the prompt for your coding app](/docs/agent-environments)
+and send it in a new chat. For the live assignment below, choose Conductor Cloud.
+Tell the Queen what you want investigated. Her Secretary handles assignments,
+follow-ups and review, and the Queen brings the answer back to you.
 
-Want your agent to handle setup? [Copy the prompt for your coding app](/docs/agent-environments)
-and send it in a new chat.
+The commands below show what the agents run. You can also use them to check
+your setup by hand.
 
 You need Python 3.9 or later on macOS or Linux, plus Bash and jq for the upstream
 compatibility test. Live work also needs the Conductor CLI with access to your
@@ -36,7 +37,8 @@ holds the Queen and Secretary; project changes happen in separate task
 workspaces. The cloud workspace has its own checkout, so run the remaining file
 commands there, from its Monarchy root.
 
-Create private working records from the templates:
+The setup prompt creates any missing private working records from the templates.
+For manual setup in a fresh checkout, the equivalent commands are:
 
 ```bash
 mkdir -p .monarchy
@@ -44,16 +46,16 @@ cp examples/court.json .monarchy/court.json
 cp templates/leadership.md .monarchy/leadership.md
 ```
 
-These files are gitignored. On a disposable machine, retain important handoffs in
-an approved durable location before the machine goes away.
+These files are gitignored. On a disposable machine, the agents save important
+handoffs in an approved durable location before giving up the workspace.
 
 The runtime's canonical task state is a private SQLite database outside the
 checkout. `.monarchy/court.json` is only the observer's watch list; it does not
-replace the journal. Follow [the runtime setup](runtime.md) to register the
-existing 00-Agent and Secretary sessions before sending a task. Setup starts no
-watcher, agent, or service.
+replace the journal. The Secretary follows [the runtime setup](runtime.md) to
+register the existing sessions before sending a task. Creating the working
+files alone starts no watcher, agent, or service.
 
-Start your chosen agent in that workspace and give it this instruction:
+If you prepared the workspace by hand, give your chosen agent this first brief:
 
 > Act as the Queen using AGENTS.md and roles/queen.md. Set up this agent team for
 > the project I specify. Keep a leadership record, use a Secretary for
@@ -76,26 +78,24 @@ Give the Queen an outcome such as:
 The Queen records the brief and endpoint. The Secretary selects the
 [skills and project instructions](skills.md) the 00-Agent needs, registers its
 native binding, then prepares and explicitly delivers the assignment through
-[the runtime](runtime.md). Start with an existing session whose observed profile
-matches the requested one; the current CLI cannot explicitly disable fast mode
-when creating a session.
+[the runtime](runtime.md). The Secretary starts with an existing session whose
+observed profile matches the requested one. The current CLI cannot explicitly
+disable fast mode when creating a session.
 
-For optional status watching, add a row to `.monarchy/court.json` using
+When an assignment needs status monitoring, the Secretary adds a row to `.monarchy/court.json` using
 [the task format](observer.md#register-the-work). Its `repo` must match the native
 workspace's repository. The runtime adapter checks that association; the separate
 observer does not.
 
 ## 4. Get the result in the Queen's thread
 
-Ask the Queen how the task is going. She should give you a concise status and any
-choice that needs your input. The Secretary handles routine questions and follow-ups.
+You can ask the Queen for progress at any point. The Secretary handles routine
+questions and follow-ups while the work is underway.
 
 When the 00-Agent finishes, the Secretary ingests its native report and checks the
 file references. Independent review ties the result to the exact source revision
 before it reaches the Queen's results inbox. The Queen returns the explanation
-and evidence in your conversation. Check that it answers the original request.
-You should not need to relay a report or ask a
-second agent to pick up the work.
+and evidence in your conversation.
 
 If the result is incomplete, tell the Queen what's missing. She routes the
 follow-up through the Secretary within the original assignment, or asks about any
@@ -113,18 +113,14 @@ python3 bin/monarchy.py status --court .monarchy/court.json
 You should see the task's session status with an empty `errors` list. An idle
 status means the turn ended, not that the requested outcome passed.
 
-To exercise recovery, ask the Queen to arrange a handoff to a fresh session.
-The successor should recover the request and decisions from the records and
-accept ownership through [the succession protocol](succession.md). This checks
-how Monarchy preserves your direction when an underlying session changes.
+If a session needs replacing along the way, the Secretary arranges the handoff.
+The successor checks the saved request and decisions before accepting the work.
+[Passing the Crown](succession.md) explains how that transfer works.
 
 ## Next
 
-Use [the bounded watcher](observer.md#wait-for-a-change) for a longer task.
-Use [the runtime guide](runtime.md) for decision answers, delivery recovery, and
-inbox acknowledgments. Each command exits after its work; the Secretary must
-arrange the next check.
-Add a build task with independent review once the first task returns a checked
-result through the Queen.
-Keep the [implementation limits](limits.md) visible when deciding how much
-supervision to delegate.
+Once the first result is in, you can give the Queen a build task. The Secretary
+arranges independent review and schedules the next check for longer work.
+The [watcher](observer.md#wait-for-a-change) and [runtime guide](runtime.md)
+explain those checks, decision answers and delivery recovery. See the
+[implementation limits](limits.md) for what ongoing supervision requires.

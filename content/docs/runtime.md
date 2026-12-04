@@ -1,11 +1,13 @@
 # Run your fleet
 
-The Secretary has a desk now: one private SQLite journal for assignments,
-reports, decisions and delivery receipts. Each command does one job and exits.
-Nothing starts just because you clone the repo.
+Give the Queen your task in her chat. The Secretary uses a private SQLite
+journal to track assignments, reports, decisions and delivery receipts. The
+commands below show how the team handles a task in Conductor Cloud. An
+operator can also run them directly.
 
-This is an opt-in runtime for Conductor cloud. See [qualification](planning/firstmate-adoption.md)
-before relying on it unattended. The existing watcher remains read-only.
+Each command does one job and exits. Continued supervision requires an active
+Secretary or host to run the next check. See [qualification](planning/firstmate-adoption.md)
+for the limits of unattended operation.
 
 ## Give the Secretary a brief
 
@@ -13,7 +15,7 @@ Run commands from this checkout with Python 3.9 or newer. Keep the database and
 input files in a private directory outside the repository. The examples use
 `/path/to/private/court.db`; replace it with your own path.
 
-Write a task JSON file with these fields:
+The Secretary turns the Queen’s brief into a task JSON file with these fields.
 
 ```json
 {
@@ -88,9 +90,10 @@ python3 -m monarchy --state /path/to/private/court.db inbox --actor secretary
 python3 -m monarchy --state /path/to/private/court.db inbox
 ```
 
-Opening an inbox does not clear it. When you have handled specific outcomes, use
-`ack PRESENTATION_ID OUTCOME_ID...`, with the same actor. Acknowledging a displayed
-question does not answer its decision record.
+After handling an outcome, the Secretary or Queen acknowledges it with
+`ack PRESENTATION_ID OUTCOME_ID...` under the same actor. Reading the inbox
+leaves its entries pending. A decision stays open until the Queen records the
+owner’s answer.
 
 The runtime uses a pull inbox. It does not inject routine messages into the
 Queen's conversation. A host that adds notifications must hold them while the
@@ -119,9 +122,9 @@ send the old answer to a replacement 00-Agent.
 
 ## Check the work before calling it done
 
-A 00-Agent's completion report needs a full source revision. An independent
-reviewer checks that exact revision, reads the current revision back from the
-repository, and supplies an evidence file:
+A 00-Agent’s completion report needs a full source revision. The Secretary
+arranges an independent review. The reviewer checks that revision, reads the
+current revision back from the repository, and supplies an evidence file.
 
 ```json
 {

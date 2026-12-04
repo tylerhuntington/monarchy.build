@@ -1,8 +1,9 @@
 # Build your fleet in Conductor
 
-Use one Monarchy cloud workspace for the Queen and Secretary, and one isolated
-project workspace per independent task. Sequential stages can share a task
-workspace after a verified handoff.
+Start with the Queen in one Monarchy cloud workspace. The Secretary works in
+that workspace and coordinates 00-Agents in separate project workspaces, one
+per independent task. Sequential stages can share a task workspace after a
+verified handoff.
 
 This guide uses the Conductor CLI. Check `conductor --help` and `conductor model`
 on the host before dispatch. Local Mac workspaces require the app's own controls;
@@ -14,10 +15,10 @@ that guide binds to. Cloning Monarchy creates none of them.
 
 ## Establish the leadership
 
-The owner starts the Queen. Under that assignment, establish a Secretary session
-in the same Monarchy workspace with the selected profile, its role instructions,
-and the team's scope. Record both native session IDs in `.monarchy/leadership.md`
-and have the Secretary verify its assignment.
+You start the Queen and give her the assignment. Within that authority, the
+Queen establishes a Secretary session in the same Monarchy workspace with the
+selected profile, role instructions and team scope. She records both native
+session IDs in `.monarchy/leadership.md`. The Secretary verifies its assignment.
 
 The current CLI can enable fast mode but cannot explicitly disable it. The
 runtime therefore holds new-session requests with `fast_mode=False`. For that
@@ -30,10 +31,10 @@ without a direct assignment or an authorized handover.
 
 ## Send a complete assignment
 
-In the Monarchy workspace, prepare `.monarchy/task.md` from
-`templates/brief.md`. Include the contents of `roles/worker.md` and all needed
-project references. A task workspace cannot assume access to the Monarchy
-checkout or the Queen's conversation.
+In the Monarchy workspace, the Secretary prepares `.monarchy/task.md` from
+`templates/brief.md`. It includes the contents of `roles/worker.md` and the
+project references the 00-Agent needs. A task workspace cannot assume access
+to the Monarchy checkout or the Queen's conversation.
 
 Name each new 00-Agent session `00-<descriptor>`, with two numeric zeros and a short
 job description: `00-tests`, `00-docs`, or `00-build-fix`. The name is a label;
@@ -70,9 +71,10 @@ authority.
 
 ## Move to the next stage
 
-Complete the handoff through predecessor quiescence and successor assignment.
-Keep the successor's first message limited to validation before writing. Prepare
-`.monarchy/next-stage.md` with the role, brief, exact source, handoff, and checks.
+The Secretary coordinates the [handoff](succession.md). It checks that the
+outgoing agent has stopped writing and prepares `.monarchy/next-stage.md` with
+the role, brief, exact source, handoff, and checks. The incoming agent verifies
+its assignment before it writes.
 
 Bind the successor through the supervised handoff, then use the runtime's
 dispatch preparation and explicit delivery. For a supported new-session profile,

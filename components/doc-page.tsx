@@ -4,6 +4,7 @@ import { docsLinkProps } from "@/lib/docs-link";
 import { getDocs, getHeadings, type Doc } from "@/lib/docs.mjs";
 import { Markdown } from "./markdown";
 export function DocPage({ doc }: { doc: Doc }) {
+  const titleId = getHeadings(doc.body)[0]?.id;
   const all = getDocs();
   const index = all.findIndex((x) => x.slug === doc.slug);
   const previous = all[index - 1],
@@ -13,11 +14,11 @@ export function DocPage({ doc }: { doc: Doc }) {
   return (
     <div className="docs-main-grid">
       <main id="main" tabIndex={-1} className="doc-article">
-        <header className="doc-header">
+        <header className="doc-header" id={titleId && doc.previousHeadingIds?.[titleId]}>
           <p className="doc-breadcrumb">
             DOCUMENTATION / {doc.section.toUpperCase()}
           </p>
-          <h1 id={getHeadings(doc.body)[0]?.id}>{doc.title}</h1>
+          <h1 id={titleId}>{doc.title}</h1>
           <p className="doc-description">{doc.description}</p>
           <a {...docsLinkProps} className="doc-source" href={doc.sourceUrl}>
             {doc.kind === "adapted" ? "Adapted from toolkit" : "Toolkit source"}{" "}

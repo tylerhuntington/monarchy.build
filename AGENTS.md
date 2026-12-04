@@ -8,6 +8,11 @@ the Secretary coordinates work behind the scenes. Preserve real command, API and
 file identifiers even when they use older terminology. Keep the wit light and the
 instructions direct.
 
+In reader-facing docs, name the role that handles routine coordination, review,
+follow-up and succession. Address the reader directly for their goals, decisions
+and permissions. Describe which steps the active agents perform and which checks
+the runtime enforces. Label manual commands as operator instructions.
+
 Keep the design spare and accessible. Use the real toolkit interfaces; never invent
 an installer, hosted service or unattended capability. Pin imported docs and retain
 source links. Historical claims stay qualified. Preserve user-written copy.

@@ -34,9 +34,9 @@ contains a `SKILL.md`, a small output reference, optional-client metadata in
 [registry](../.agents/skills/registry.json) pins every declared file with SHA-256
 and records each skill's version. There are no separate copies for each client.
 
-Some clients discover `.agents/skills` directly. That is a convention, not a
-promise that every harness supports it. If yours does not, explicitly give the
-agent its selected `SKILL.md` and referenced files. Reading these files starts
+Some clients discover `.agents/skills` directly. For a 00-Agent whose client
+lacks discovery, the Secretary includes the selected `SKILL.md` and referenced
+files in its assignment. Reading these files starts
 no processes and changes no host settings. The OpenAI metadata permits implicit
 invocation where supported; it is not an integration test for other clients.
 

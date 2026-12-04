@@ -10,7 +10,7 @@
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "README.md",
-      "sha256": "efb9b15986a18c2837f72b67ba53fce84980e45e71f1a5660f824cbf51d0b344",
+      "sha256": "a7aa1e525a5ede0c640ccab2a9ef534573c8a4b820efbd81974146b68e4447cb",
       "sourceSha256": "18855066d7dafa0a4dfd9d827445db16a725396533286a48ca8d03b76ff78f00",
       "derivedFrom": [
         {
@@ -34,11 +34,11 @@
     {
       "slug": "quickstart",
       "title": "Build your fleet",
-      "description": "Give the Queen one task and follow it through to a checked result.",
+      "description": "Give the Queen one task. The Secretary coordinates the work and the Queen brings you the checked result.",
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/quickstart.md",
-      "sha256": "f708ff03456f72f1225aa4e9572845c94f58a77730b640de25e7e58d8a703dc3",
+      "sha256": "b366e62ca7d4c54bac14a8b52dd871a84b76e38c5803b313ddf7b96bafcebbc6",
       "sourceSha256": "11b42e1b70160699c8fca96376ddb9badf424d85857a304714340e969f5a916a",
       "derivedFrom": [
         {
@@ -89,12 +89,15 @@
     },
     {
       "slug": "how-it-works",
+      "previousHeadingIds": {
+        "one-point-of-contact-through-a-handoff": "keep-one-point-of-contact-through-a-handoff"
+      },
       "title": "Meet the Royalty",
       "description": "The Queen, her Secretary and your 00-Agents. One conversation keeps them together.",
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/how-it-works.md",
-      "sha256": "c7ee0bee02c4744a5852fe9c8304b71956dbde4f169f9bad8968174ed0373b27",
+      "sha256": "bef69252efa8c4c3f47398c2513e60d62f3fd43d0abb217708149b9429fb82c7",
       "sourceSha256": "62584cd57d9f85800f78915069aa3593b0ae0fdda22bf7d4b26d0ddf9931b15f",
       "derivedFrom": [
         {
@@ -105,12 +108,17 @@
     },
     {
       "slug": "succession",
-      "title": "Pass the Crown",
-      "description": "Keep the request, decisions and unfinished work together when a session changes.",
+      "title": "Passing the Crown",
+      "description": "The Secretary arranges the handoff. The incoming Queen picks up your brief, decisions and unfinished work.",
+      "previousHeadingIds": {
+        "passing-the-crown": "pass-the-crown",
+        "how-the-transfer-works": "transfer-in-this-order",
+        "what-the-runtime-checks": "continuity-has-an-implementation-boundary"
+      },
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/succession.md",
-      "sha256": "338b568ab44cca9eb7502d73680af8c63ced95163b84351b7ead9dea398d1af1",
+      "sha256": "e329b377be54bfec3f37d500407f55ccb0bb70d34181851466e9c480bde72d8c",
       "sourceSha256": "9a599fe8970e73cde9de5fda35aebdf3fd36c4f4fd5d9def984dc9f1f0b3e850",
       "derivedFrom": [
         {
@@ -122,11 +130,11 @@
     {
       "slug": "runtime",
       "title": "Run your fleet",
-      "description": "Register assignments, handle reports and return checked results.",
+      "description": "How the Secretary tracks assignments and gets checked results back to the Queen.",
       "section": "Run your fleet",
       "kind": "adapted",
       "sourcePath": "docs/runtime.md",
-      "sha256": "f1764e559de9a28f37e7dc25ba7b2af1bc83d5b24ef6030145266103d4b6d726",
+      "sha256": "9f8ef05f7b09c2d60b9e18140768ba7d2d7a6b09e64a83881e87bdf14b6b796c",
       "sourceSha256": "e767fc88b090be2e6aa80d8a1e2b93920c69d0cd79f41dd0bf8ddcf3ec716601",
       "derivedFrom": [
         {
@@ -142,7 +150,7 @@
       "section": "Run your fleet",
       "kind": "adapted",
       "sourcePath": "docs/skills.md",
-      "sha256": "e25b8cf4dd41068494b55e0b6993ab1fb812f9a891edff675626c9b628642943",
+      "sha256": "29aca058037999a84bb495caa7e0714d0876b9cf22d306e6d6071fbd18543b53",
       "sourceSha256": "7efdbf94152115106109ea5f4e5eaaedfe61ef87083b64bbde1ec0d7c7437965",
       "derivedFrom": [
         {
@@ -158,7 +166,7 @@
       "section": "Run your fleet",
       "kind": "adapted",
       "sourcePath": "docs/conductor.md",
-      "sha256": "6bf8b22b819178da329a00257462ebdd3d0c795e103e89c1338cea5de557af8b",
+      "sha256": "eb9e9ad5ec56271bcfdca521eff7850ddc4be2d30ecad24574acbe6ef820fa04",
       "sourceSha256": "9f14529dace44e8d9d8326e956f0b963cf1f17395bb7c349c8db97b84a4f74b7",
       "derivedFrom": [
         {
@@ -170,11 +178,11 @@
     {
       "slug": "observer",
       "title": "Watch your agents",
-      "description": "Read session and pull request changes with a bounded observer.",
+      "description": "How the Secretary checks for changes to agent sessions and pull requests.",
       "section": "Run your fleet",
       "kind": "adapted",
       "sourcePath": "docs/observer.md",
-      "sha256": "eedcbc20e8a3818fb0cc540f774e41b9a0bcd929d0ee6e663a70239d8b62c25f",
+      "sha256": "0528ac959d39fb2f77662703eb4659a79792cdbfea53176b35120ea846524dde",
       "sourceSha256": "023dae669362211b5cf84f7c1122ca8469263d3ad4cb04ff2b015cacb1d01d6d",
       "derivedFrom": [
         {
@@ -190,7 +198,7 @@
       "section": "Reference",
       "kind": "authored",
       "sourcePath": "monarchy/__main__.py",
-      "sha256": "4f2a337d55177ae68b5e67ebe72b565530e13e6a3e5919840522dd0c69d833df",
+      "sha256": "ac1d14c8dc8a6459bbc236cffc105421ba0b91d4a7b077369204c9d57f645179",
       "sourceSha256": "b2640ff053f6ad3f6f182335231ee21cc43798092a0d910b1a98ff9ce7a721a4",
       "derivedFrom": [
         {

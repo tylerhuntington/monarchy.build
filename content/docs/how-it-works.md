@@ -10,10 +10,9 @@ Start with the outcome you want. Ask for progress in the same thread. Change
 priorities there too. The Queen keeps the overall request in view and delegates
 the work through the Secretary.
 
-You shouldn't need to find the right 00-Agent, forward a review, or explain the
-same decision in several tabs. The Queen is responsible for carrying your
-direction to the team and bringing the result back. Other sessions remain
-available when you want to inspect the detail.
+The Secretary chooses the 00-Agent and sends its work to a reviewer. When you
+answer a question, the Queen makes sure your answer reaches the agent that
+needs it. The other sessions are there if you want to inspect the detail.
 
 ## What comes back to you
 
@@ -61,15 +60,13 @@ Small changes can go through Build and Review; uncertain work starts with Plan.
 Findings go through Fix and fresh Review. Each project's own checks and delivery
 rules still apply. Preparing a PR doesn't authorize deployment.
 
-## Keep one point of contact through a handoff
+## One point of contact through a handoff
 
-An agent session can run out of context or stop. Monarchy's records preserve the
-request, decisions, current owner, and next action so the successor can take over
-without asking you to reconstruct the work.
-
-[Succession](succession.md) supports this experience. It doesn't promise one
-physically permanent chat thread or automatic recovery from every interruption.
-A replacement Queen verifies and accepts the handoff before continuing.
+When an agent needs a fresh session, Monarchy carries your instructions forward.
+The Secretary arranges an authorized successor. The incoming agent checks the
+record against the work in progress before taking over. If it’s the Queen who
+changes sessions, her successor brings any outstanding decision back to you.
+[Passing the Crown](succession.md) covers planned handoffs and recovery.
 
 The [runtime](runtime.md) keeps the assignments and receipts, handles reports,
 and delivers work only through explicit commands. Its inbox lets the Queen pick

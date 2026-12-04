@@ -1,72 +1,62 @@
-# Pass the Crown
+# Passing the Crown
 
-A handoff transfers responsibility. Copying a summary into another chat is only
-part of it.
-
-The goal is continuous ownership even when context is finite. Keep the current
-owner, intended successor, unfinished work, and next action in a durable record.
-When execution must pause, say so; a pause with an accountable recovery owner is
-better than two agents writing under the same authority.
+When an agent needs a fresh session, Monarchy handles the handoff for you.
+You keep directing the work through the Queen. Behind the scenes, the Secretary
+arranges the transfer, and the incoming agent checks where the work stands before
+continuing. Even when the Queen herself changes sessions, your brief, decisions
+and open questions travel with the work. Within the authority you’ve already
+given, the team can make that transfer without asking you to start it or brief
+the replacement.
 
 ## Before a planned handoff
 
-The current session fills in [the handoff](../templates/handoff.md). Record the
-actual request and its authority reference, decisions, full source revisions,
-checks, unfinished work, and every running command or unresolved external action.
-Do this before context exhaustion, not after it.
+Before it runs short of context, the outgoing agent writes a
+[handoff record](../templates/handoff.md). It saves your request, the authority
+for the assignment, decisions already made, exact source revisions, completed
+checks and unfinished work. It also lists any running commands or external
+actions whose outcome is still unclear.
 
-The Secretary arranges a successor under the existing assignment. For a Queen
-or Secretary replacement, record the outgoing and incoming session identities in
-[the leadership record](../templates/leadership.md). Authority to take over must
-come from the owner or an existing, explicit succession grant. A 00-Agent cannot
-appoint itself Queen.
+## How the transfer works
 
-## Transfer in this order
+1. **Prepare.** The outgoing agent saves the record and supporting files where
+   the successor can reach them after the old workspace closes.
+2. **Settle.** The outgoing agent stops writing. The Secretary checks what
+   happened to running commands and deployments, even if the session shows as idle.
+3. **Assign.** The Secretary records who will take over and under what authority.
+   For a change of Queen or Secretary, the [leadership record](../templates/leadership.md)
+   identifies both sessions and the existing succession grant or your explicit approval.
+4. **Verify.** The successor compares the brief and handoff with the actual
+   files, session state and outstanding decisions. Until it accepts, the work
+   stays on hold and the designated coordinator remains responsible for recovery.
+5. **Accept.** The successor records its acceptance and next action. The team
+   updates the task’s session binding before work resumes. A returning predecessor
+   checks the ownership record and leaves the work with its successor.
 
-1. **Prepare.** Save the handoff where the successor can access it. Confirm that
-   needed artifacts will survive the old workspace being removed.
-2. **Settle.** Stop the predecessor's writes and account for background commands,
-   deployments, and uncertain requests. Native “idle” or cancellation acceptance
-   alone doesn't establish that they stopped.
-3. **Assign.** Record the exact successor and the authority for the transfer.
-   Until acceptance, the designated coordinator owns recovery and the task stays held.
-4. **Verify.** The successor reads the brief, source, current platform state, open
-   decisions, and unresolved effects. It checks its assignment independently.
-5. **Accept.** Record acceptance and the next action. Update the task register's
-   session binding, then let the successor act. A returning predecessor must read
-   the ownership record and stay stopped.
-
-For a Queen transition, open questions remain open. Previous approvals keep their
-original scope. A new conversation doesn't turn a pending decision into consent
-or make an old answer approve a changed proposal.
+For example, if you approved a fix and left deployment undecided, the incoming
+Queen carries forward your approval for the fix. Deployment stays an open question.
 
 ## If the old session disappears
 
-The Secretary takes the task into recovery. If the Secretary disappeared too,
-the Queen coordinates recovery; if leadership itself is unavailable, the owner
-designates the replacement through the trusted owner channel.
+The Secretary recovers the last saved record and checks it against the branch,
+sessions and running processes. If a push or deployment may already have
+succeeded, the Secretary checks the outcome before anyone retries it. The
+successor can then verify and accept the recovered assignment.
 
-Read the last durable record, then inspect the actual branch, sessions, processes,
-and external operations. Distinguish observations from assumptions. If a create,
-push, cancellation, or deployment may have succeeded, reconcile it before retrying.
-Keep unresolved work held with a named role responsible for the next check.
+If the Secretary is unavailable, the Queen coordinates recovery. You hear from
+her when a decision is still yours or the team needs authority beyond what you
+already granted. If neither leader is available, you designate a replacement
+through your trusted owner channel. The replacement can work from the saved
+records without asking you to reconstruct the conversation.
 
-Reconstruct the handoff and follow Assign, Verify, and Accept. Ask the owner only
-when needed authority or a decision cannot be recovered from the records.
+## What the runtime checks
 
-## Continuity has an implementation boundary
+The agents supervise the handoff using the [checkpoint, handoff and recovery skills](skills.md).
+When the Secretary changes a task’s binding, the [record layer](runtime-records.md)
+advances its assignment generation and rejects new reports from the former owner.
+It blocks reassignment while a delivery is in flight or its outcome is unknown.
 
-These steps are a supervised protocol. The [record layer](runtime-records.md)
-increments the assignment generation, rejects new reports from the old owner,
-and blocks reassignment while a delivery remains in flight or unknown. These
-checks apply to operations using that record layer. They do not stop an old
-native session or enforce exclusive writes across tools.
-
-Monarchy does not authenticate human approvals or elect a replacement. Its
-observer tracks changes to session bindings; that is observation, not authority
-transfer. Use the [checkpoint, handoff, and recovery skills](skills.md) to preserve
-the evidence needed for the supervised steps.
-
-A future automatic succession mechanism must prove those boundaries before it
-can replace the supervised steps. Monarchy's purpose is seamless continuity;
-it does not claim an uninterrupted service guarantee today.
+The Secretary checks separately that the old session has stopped writing.
+The observer can report a changed binding, but the participating agents establish
+who has authority and complete the transfer. If all leadership sessions stop,
+the saved records remain available for an authorized replacement to resume
+coordination.

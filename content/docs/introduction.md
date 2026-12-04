@@ -1,12 +1,10 @@
 # One conversation. An entire fleet.
 
 Monarchy lets you rule a fleet of coding agents through one conversation.
-Talk to the Queen. Her Secretary divides the work, follows up with the 00-Agents
-and arranges reviews. Results and decisions that need your input come back to
-the throne for you to review.
-
-You can still open the other sessions. You shouldn't have to carry messages
-between them.
+Tell the Queen what you want done. Her Secretary assigns the work, follows up
+with the 00-Agents and arranges review. The Queen brings you the checked result
+or a question only you can answer. You can open the other sessions if you want
+to see the work in progress.
 
 ## Meet the Royalty
 
@@ -17,20 +15,19 @@ between them.
 | 00-Agents | Build, investigate and review, each with a brief and a separate task workspace. |
 
 Names tell you what an agent does: `00-tests`, `00-docs`, `00-build-fix`.
-The two zeros are a nod to [the legend that John Dee signed his letters to Elizabeth I “007”](https://openurl.ebsco.com/contentitem/gcd:123966411).
+The two zeros are a nod to [the story of John Dee’s “007” signature](https://engines.egr.uh.edu/episode/896).
+In the tale, the two circles stood for Dee’s eyes in service to Elizabeth I.
 The actual job is less dramatic. Finish the assignment. Bring receipts.
 
 ## Keep the conversation going
 
 *"The Queen is dead, long live the Queen."*
 
-Even Queens run out of context. A handoff preserves what you asked for, the
-decisions you've made and the work still in flight. The successor checks those
-records before taking over. You keep directing the work through the Queen,
-without reconstructing the whole conversation for every new session.
-
-[Succession](/docs/succession) describes that transfer. It doesn't promise a
-physically permanent chat thread or automatic recovery from every interruption.
+Even Queens run out of context. Before a planned change, the outgoing Queen
+saves your brief, your decisions and the work still in flight. The Secretary
+arranges the handoff. Your next Queen checks the record and picks up where the
+last one left off. [Passing the Crown](/docs/succession) explains what happens
+if a session ends unexpectedly.
 
 ## What you're setting up
 
@@ -50,8 +47,9 @@ it isn't the engine behind Monarchy.
 
 ## Start with one assignment
 
-[Build your fleet](/docs/quickstart) with a small read-only investigation. Follow the
-result back to the Queen, then add build work and independent review.
+Give the Queen a small read-only investigation. The Secretary coordinates the
+work and the Queen brings the answer back to you. [Build your fleet](/docs/quickstart)
+walks through that first assignment.
 
 For the machinery, read [Run your fleet](/docs/runtime) and the
 [CLI reference](/docs/cli). Keep the [current limits](/docs/limits) close by as
