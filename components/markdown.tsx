@@ -2,6 +2,7 @@ import { Children, isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { codeToHtml, bundledLanguages } from "shiki";
+import { docsLinkProps } from "@/lib/docs-link";
 import { CopyButton } from "./copy-button";
 import { headingId, normalizeDocLink } from "@/lib/docs.mjs";
 
@@ -60,7 +61,12 @@ export function Markdown({
     const Tag = `h${level}` as "h2";
     return (
       <Tag id={id}>
-        <a id={previousHeadingIds?.[id]} className="heading-link" href={`#${id}`}>
+        <a
+          {...docsLinkProps}
+          id={previousHeadingIds?.[id]}
+          className="heading-link"
+          href={`#${id}`}
+        >
           {children}
         </a>
       </Tag>
@@ -82,7 +88,9 @@ export function Markdown({
           h5: ({ children }) => heading(5, children),
           h6: ({ children }) => heading(6, children),
           a: ({ href, children }) => (
-            <a href={normalizeDocLink(href ?? "", sourcePath)}>{children}</a>
+            <a {...docsLinkProps} href={normalizeDocLink(href ?? "", sourcePath)}>
+              {children}
+            </a>
           ),
           pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
           table: ({ children }) => (

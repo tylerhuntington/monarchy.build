@@ -10,7 +10,7 @@
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "README.md",
-      "sha256": "a0b8de252e0f77f1eaaba8c704217ff2306ec4ed2ee14f3bbf7b8a35c1c8c1b7",
+      "sha256": "efb9b15986a18c2837f72b67ba53fce84980e45e71f1a5660f824cbf51d0b344",
       "sourceSha256": "18855066d7dafa0a4dfd9d827445db16a725396533286a48ca8d03b76ff78f00",
       "derivedFrom": [
         {
@@ -50,7 +50,7 @@
     {
       "slug": "agent-environments",
       "title": "Start Monarchy in your coding app",
-      "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor Local, Conductor Cloud or Orca.",
+      "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor (Local), Conductor Cloud or Orca.",
       "previousHeadingIds": {
         "codex-desktop": "codex",
         "conductor-cloud": "conductor"
@@ -58,7 +58,7 @@
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "AGENTS.md",
-      "sha256": "c7becf74d756534227172aff0a226801b9a15e4700c2c41c544a3c958e7f5295",
+      "sha256": "8cd51f236319f1394afc41241e980419f37b8410d328fb1f2d68d2016047e148",
       "sourceSha256": "4fbd5a1f6c917c651eec44ddc5032d9aae402aee3fbaf64a6f223ef62c77ca25",
       "derivedFrom": [
         {
@@ -105,12 +105,12 @@
     },
     {
       "slug": "succession",
-      "title": "Pass the crown",
+      "title": "Pass the Crown",
       "description": "Keep the request, decisions and unfinished work together when a session changes.",
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/succession.md",
-      "sha256": "a9a9ddb11049c485cd5cbfea2e5fd6a78830e5a13fcf17a23c6c47edb998c8bc",
+      "sha256": "338b568ab44cca9eb7502d73680af8c63ced95163b84351b7ead9dea398d1af1",
       "sourceSha256": "9a599fe8970e73cde9de5fda35aebdf3fd36c4f4fd5d9def984dc9f1f0b3e850",
       "derivedFrom": [
         {

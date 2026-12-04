@@ -17,8 +17,7 @@ between them.
 | 00-Agents | Build, investigate and review, each with a brief and a separate task workspace. |
 
 Names tell you what an agent does: `00-tests`, `00-docs`, `00-build-fix`.
-The two zeros are a small nod to the
-[disputed royal-spy legend behind 007](https://www.rcp.ac.uk/news-and-media/news-and-opinion/code-making-and-code-breaking-john-dee-and-the-art-of-cryptography/).
+The two zeros are a nod to [the legend that John Dee signed his letters to Elizabeth I “007”](https://openurl.ebsco.com/contentitem/gcd:123966411).
 The actual job is less dramatic. Finish the assignment. Bring receipts.
 
 ## Keep the conversation going

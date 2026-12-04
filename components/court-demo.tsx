@@ -49,7 +49,7 @@ const scenarios = [
   },
   {
     id: "handoff",
-    label: "Pass the crown",
+    label: "Pass the Crown",
     request: "Pick this up in a fresh session.",
     queen: "Same request. Fresh context.",
     secretary: "Prepare the handoff. Verify the successor.",

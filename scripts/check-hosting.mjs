@@ -129,6 +129,9 @@ try {
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;",
     })[character]);
     assert.equal(heading, escaped, `${path}: expected guide, not a fallback page`);
+    for (const [link] of body.matchAll(/<a\b[^>]*\shref="[^"]*"[^>]*>/g)) {
+      assert.match(link, /\starget="_blank"/, `${path}: expected a new tab for ${link}`);
+    }
   }
   const redirect = await request("/docs");
   assert.ok([301, 302, 307, 308].includes(redirect.status), "/docs must redirect");

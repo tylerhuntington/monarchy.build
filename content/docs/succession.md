@@ -1,4 +1,4 @@
-# Pass the crown
+# Pass the Crown
 
 A handoff transfers responsibility. Copying a summary into another chat is only
 part of it.

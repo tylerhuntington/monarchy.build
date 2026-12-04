@@ -3,15 +3,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { docsLinkProps } from "@/lib/docs-link";
 import { Crown } from "./brand";
-export function Header() {
+function useDocsRoute() {
   const pathname = usePathname();
-  const isDocs = pathname.startsWith("/docs");
+  return pathname === "/docs" || pathname.startsWith("/docs/");
+}
+
+export function SkipToContent() {
+  const isDocs = useDocsRoute();
+  return isDocs ? (
+    <form
+      action="#main"
+      onSubmit={(event) => {
+        event.preventDefault();
+        document.getElementById("main")?.focus();
+      }}
+    >
+      <button type="submit" className="skip-link" aria-controls="main">
+        Skip to content
+      </button>
+    </form>
+  ) : (
+    <a className="skip-link" href="#main">Skip to content</a>
+  );
+}
+
+export function Header() {
+  const isDocs = useDocsRoute();
+  const linkProps = isDocs ? docsLinkProps : {};
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className={`header-inner ${isDocs ? "header-inner-docs" : "page-width"}`}>
         <Link
+          {...linkProps}
           className="brand"
           href="/"
           aria-label="Monarchy home"
@@ -22,16 +48,17 @@ export function Header() {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link
+            {...linkProps}
             href="/docs/"
             aria-current={isDocs ? "page" : undefined}
           >
             Documentation
           </Link>
-          <a href="https://github.com/tylerhuntington/monarchy">
+          <a {...linkProps} href="https://github.com/tylerhuntington/monarchy">
             GitHub <ArrowUpRight size={13} />
           </a>
         </nav>
-        <Link className="header-cta" href="/docs/quickstart/">
+        <Link {...linkProps} className="header-cta" href="/docs/quickstart/">
           Get started <span aria-hidden="true">↗</span>
         </Link>
         <button
@@ -50,13 +77,19 @@ export function Header() {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          <Link href="/docs/" onClick={() => setOpen(false)}>
+          <Link {...linkProps} href="/docs/" onClick={() => setOpen(false)}>
             Documentation
           </Link>
-          <Link href="/docs/quickstart/" onClick={() => setOpen(false)}>
+          <Link
+            {...linkProps}
+            href="/docs/quickstart/"
+            onClick={() => setOpen(false)}
+          >
             Get started
           </Link>
-          <a href="https://github.com/tylerhuntington/monarchy">GitHub ↗</a>
+          <a {...linkProps} href="https://github.com/tylerhuntington/monarchy">
+            GitHub ↗
+          </a>
         </nav>
       )}
     </header>

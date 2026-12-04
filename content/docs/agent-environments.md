@@ -3,7 +3,7 @@
 Choose your app below. Select **Copy prompt** and send it as your first message.
 The agent prepares the Queen’s working files and runs the check for you.
 
-[Claude Desktop](#claude-desktop) · [Codex Desktop](#codex-desktop) · [T3 Code](#t3-code) · [Conductor Local](#conductor-local) · [Conductor Cloud](#conductor-cloud) · [Orca](#orca)
+[Claude Desktop](#claude-desktop) · [Codex Desktop](#codex-desktop) · [T3 Code](#t3-code) · [Conductor (Local)](#conductor-local) · [Conductor Cloud](#conductor-cloud) · [Orca](#orca)
 
 Use a signed-in coding agent with shell access, Git, and Python 3.9 or later
 on macOS or Linux. A fresh checkout also needs access to GitHub.
@@ -69,7 +69,7 @@ Tell me where the checkout is and what the check actually returned. If it
 passed, ask what project I’d like help with. Keep setup in this thread.
 ```
 
-## Conductor Local
+## Conductor (Local)
 
 On your Mac, use **Open GitHub project** to add `tylerhuntington/monarchy`,
 or **Open project** to select your existing clone. In the local workspace
@@ -77,7 +77,7 @@ Conductor creates, paste this as the **first message in an agent chat**.
 [Local workspace setup](https://www.conductor.build/docs/first-workspace)
 
 ```prompt
-Set up Monarchy for me in this Conductor Local chat. Check that
+Set up Monarchy for me in this Conductor (Local) chat. Check that
 CONDUCTOR_IS_LOCAL is 1 before creating files. If it is 0, point me to
 the Cloud recipe instead. Work in the Monarchy worktree at
 CONDUCTOR_WORKSPACE_PATH. Leave my original checkout untouched.

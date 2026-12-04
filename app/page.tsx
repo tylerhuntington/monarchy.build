@@ -22,7 +22,7 @@ export default function Home() {
               src="/og.png"
               width={1254}
               height={1254}
-              alt="Keep calm and DM the Queen. A white crown and lettering on a red poster."
+              alt="Keep calm and DM the Queen. A white Crown and lettering on a red poster."
               priority
               className="hero-poster"
             />
@@ -105,7 +105,7 @@ export default function Home() {
               goal, your decisions, and unfinished work into the next session.
             </p>
             <Link href="/docs/succession/">
-              Pass the crown <ArrowRight size={14} />
+              Pass the Crown <ArrowRight size={14} />
             </Link>
           </article>
         </section>
@@ -113,7 +113,7 @@ export default function Home() {
           <div className="under-hood-copy">
             <span className="eyebrow">KEEP YOUR FLEET IN ORDER</span>
             <h2>
-              A crown is optional.
+              A Crown is optional.
               <br /> A paper trail isn’t.
             </h2>
             <p>

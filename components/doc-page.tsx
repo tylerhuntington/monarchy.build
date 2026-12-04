@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { docsLinkProps } from "@/lib/docs-link";
 import { getDocs, getHeadings, type Doc } from "@/lib/docs.mjs";
 import { Markdown } from "./markdown";
 export function DocPage({ doc }: { doc: Doc }) {
@@ -11,14 +12,14 @@ export function DocPage({ doc }: { doc: Doc }) {
     slug === "introduction" ? "/docs/" : `/docs/${slug}/`;
   return (
     <div className="docs-main-grid">
-      <main id="main" className="doc-article">
+      <main id="main" tabIndex={-1} className="doc-article">
         <header className="doc-header">
           <p className="doc-breadcrumb">
             DOCUMENTATION / {doc.section.toUpperCase()}
           </p>
           <h1 id={getHeadings(doc.body)[0]?.id}>{doc.title}</h1>
           <p className="doc-description">{doc.description}</p>
-          <a className="doc-source" href={doc.sourceUrl}>
+          <a {...docsLinkProps} className="doc-source" href={doc.sourceUrl}>
             {doc.kind === "adapted" ? "Adapted from toolkit" : "Toolkit source"}{" "}
             · {doc.sourceRevision.slice(0, 7)} <ArrowUpRight size={11} />
           </a>
@@ -30,12 +31,12 @@ export function DocPage({ doc }: { doc: Doc }) {
         />
         <nav className="doc-pagination" aria-label="Previous and next guide">
           {previous && (
-            <Link href={href(previous.slug)}>
+            <Link {...docsLinkProps} href={href(previous.slug)}>
               <span>PREVIOUS</span>← {previous.title}
             </Link>
           )}
           {next && (
-            <Link href={href(next.slug)}>
+            <Link {...docsLinkProps} href={href(next.slug)}>
               <span>NEXT</span>
               {next.title} →
             </Link>
@@ -48,6 +49,7 @@ export function DocPage({ doc }: { doc: Doc }) {
           .filter((x) => x.level > 1 && x.level < 4)
           .map((heading) => (
             <a
+              {...docsLinkProps}
               key={heading.id}
               href={`#${heading.id}`}
               data-level={heading.level}
@@ -55,10 +57,13 @@ export function DocPage({ doc }: { doc: Doc }) {
               {heading.text}
             </a>
           ))}
-        <a className="toc-source" href={doc.sourceUrl}>
+        <a {...docsLinkProps} className="toc-source" href={doc.sourceUrl}>
           View toolkit source ↗
         </a>
-        <a href="https://github.com/tylerhuntington/monarchy.build/issues">
+        <a
+          {...docsLinkProps}
+          href="https://github.com/tylerhuntington/monarchy.build/issues"
+        >
           Report a docs issue ↗
         </a>
       </aside>
