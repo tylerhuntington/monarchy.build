@@ -709,6 +709,15 @@ summary:focus-visible {
 .code-block code {
   font-family: inherit;
 }
+.prompt-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt-block .copy-button {
+  gap: 5px;
+  min-height: 28px;
+  font: inherit;
+}
 .table-wrap {
   overflow-x: auto;
   margin: 22px 0;

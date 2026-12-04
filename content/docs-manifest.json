@@ -38,7 +38,7 @@
       "section": "Start here",
       "kind": "adapted",
       "sourcePath": "docs/quickstart.md",
-      "sha256": "b3138e0acc44cb1b80f2e1d30b45e22cb2cc82dcbe619aa83437224af12e8c5c",
+      "sha256": "f708ff03456f72f1225aa4e9572845c94f58a77730b640de25e7e58d8a703dc3",
       "sourceSha256": "11b42e1b70160699c8fca96376ddb9badf424d85857a304714340e969f5a916a",
       "derivedFrom": [
         {
@@ -50,11 +50,11 @@
     {
       "slug": "agent-environments",
       "title": "Start Monarchy in your coding app",
-      "description": "Open the toolkit in T3 Code, Conductor, Orca, Codex or Claude Desktop and give the Queen a first brief.",
+      "description": "Paste one setup prompt into T3 Code, Conductor, Orca, Codex or Claude Desktop.",
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "AGENTS.md",
-      "sha256": "45238dc3bd20e55a2769d35327bf7ed5665d73b4c3c22a82ca7572c230c3e0af",
+      "sha256": "4f5513305f17fddf2559c34a0c511c9ec8c1a34ee15084cad28713c8a30ae260",
       "sourceSha256": "4fbd5a1f6c917c651eec44ddc5032d9aae402aee3fbaf64a6f223ef62c77ca25",
       "derivedFrom": [
         {

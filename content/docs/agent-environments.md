@@ -1,93 +1,119 @@
 # Start Monarchy in your coding app
 
-Open the toolkit in your coding app and give the Queen a small job. In one reply,
-you’ll see whether the sample configuration is valid and which role would handle
-your next assignment.
+Choose your app below. Select **Copy prompt** and send it as your first message.
+The agent prepares the Queen’s working files and runs the check for you.
 
-You need an agent you can already use and Python 3.9 or later in the checkout
-where it runs. These steps use macOS or Linux. The first exercise uses the
-public toolkit and one conversation. Conductor Cloud also supports Monarchy’s
-runtime for delivering assignments to other sessions.
+[T3 Code](#t3-code) · [Conductor](#conductor) · [Orca](#orca) · [Codex](#codex) · [Claude Desktop](#claude-desktop)
 
-**For Orca, Codex or Claude Desktop**, use an existing toolkit checkout or run
-this command in the directory where you keep local projects. T3 Code and
-Conductor can get the repository when you create their project or workspace.
-
-```sh
-git clone https://github.com/tylerhuntington/monarchy.git
-```
+Use a signed-in coding agent with shell access, Git, and Python 3.9 or later
+on macOS or Linux. A fresh checkout also needs access to GitHub.
 
 ## T3 Code
 
-In **Add Project**, paste `https://github.com/tylerhuntington/monarchy.git`.
-Once the clone is ready, start a thread in the **monarchy** project, choose the
-current checkout and select an authenticated agent. Send the [first brief](#give-the-queen-her-first-brief)
-in that thread. [T3 Code project setup](https://t3.codes/docs/source-control)
+Choose **New thread → No project** and paste this into the message box. If you
+already have a Monarchy project, a new thread there works too. [T3 Code threads](https://t3.codes/docs/thread-sidebar)
+
+```prompt
+Set up Monarchy for me in this T3 thread. Use the toolkit if it’s already
+open here. Otherwise clone https://github.com/tylerhuntington/monarchy.git
+into a fresh monarchy folder in this thread’s scratch space. Keep an
+unrelated project untouched.
+
+From the toolkit root, read AGENTS.md and roles/queen.md. Follow
+docs/quickstart.md to create the missing .monarchy/court.json and
+.monarchy/leadership.md from their templates. Preserve existing records.
+Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Tell me where the checkout is and what the check actually returned. If it
+passed, ask what project I’d like help with. Keep setup in this thread.
+```
 
 ## Conductor
 
-In Conductor Cloud, create a workspace for the toolkit repository,
-`tylerhuntington/monarchy`. If your organization manages its own fork, select
-that fork. Start an agent in this workspace and send the
-[first brief](#give-the-queen-her-first-brief). The agent runs the check in the
-cloud checkout. To repeat it yourself, use the workspace’s **Cloud terminal**.
-[Set up Conductor Cloud](https://www.conductor.build/docs/cloud/getting-started) ·
-[Cloud terminals](https://www.conductor.build/docs/cloud/working-with-cloud-workspaces)
+In Conductor Cloud, press **⌘N**, pick the Monarchy repository or your fork, and
+paste this as the **first task** in the new workspace. [Conductor Cloud setup](https://www.conductor.build/docs/cloud/getting-started)
 
-For a live assignment after the exercise, keep the Queen and Secretary in the
-toolkit workspace and create a separate cloud workspace for the target project’s
-00-Agent. Use `docs/quickstart.md` and `docs/runtime.md` **in your toolkit
-checkout** to register the sessions and deliver the first brief. Current toolkit
-releases require confirmed project settings before registration.
-[Toolkit runtime setup](https://github.com/tylerhuntington/monarchy/blob/2f67b31eb5c0a5f63539d1de29e1a933a9ace4fe/docs/runtime.md)
+```prompt
+Prepare this Conductor Cloud workspace for the Queen. Work in the Monarchy
+checkout on the Cloud Computer. Read AGENTS.md, roles/queen.md and
+docs/quickstart.md there. Create the missing .monarchy/court.json and
+.monarchy/leadership.md from the templates, keeping existing records intact.
+Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Report the actual result in this chat. If it passed, ask which project
+and read-only task I want to start with. Once I answer, follow this
+checkout’s configuration and runtime guides to register the sessions and
+deliver that task for me. Ask me here for any required owner decisions.
+```
 
 ## Orca
 
-Select **Add Repo** and choose the cloned `monarchy` folder. Use **+** next to
-the repository to create a local workspace. Choose your agent in the workspace
-launcher and send the [first brief](#give-the-queen-her-first-brief) there.
-[Orca’s first-session guide](https://orca.dev/docs/first-session)
+Open a local workspace and start a coding agent. Paste this into **the agent’s
+prompt** in that workspace. [Orca’s first-session guide](https://orca.dev/docs/first-session)
+
+```prompt
+Set up Monarchy from this local Orca workspace. If its worktree is the
+toolkit, use it. Otherwise clone https://github.com/tylerhuntington/monarchy.git
+into a separate writable folder outside the project worktree. Leave the
+project itself alone.
+
+In the toolkit, read AGENTS.md, roles/queen.md and docs/quickstart.md.
+Create .monarchy/court.json and .monarchy/leadership.md from the templates
+where missing. Keep existing records. From the toolkit root, run
+python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Reply here with the checkout path and actual result. If it passed, ask
+which project I want to work on. Keep setup in this workspace session.
+```
 
 ## Codex
 
-Open the cloned `monarchy` folder as a local project in the Codex app and start
-a conversation there. If you use the CLI, open a terminal in the toolkit root
-and start the interactive session with this command.
+Start a local Codex chat in an empty folder or your Monarchy checkout. Paste this
+as the **first message**. The same prompt works in an interactive Codex CLI
+session opened in that folder. [Codex setup](https://github.com/openai/codex#quickstart)
 
-```sh
-codex
+```prompt
+Set up Monarchy in the folder open in this Codex session. Reuse an existing
+Monarchy checkout here, or clone https://github.com/tylerhuntington/monarchy.git
+into a new monarchy subfolder in the empty folder I selected.
+
+Read AGENTS.md, roles/queen.md and docs/quickstart.md in the toolkit.
+Create the missing .monarchy/court.json and .monarchy/leadership.md from
+the supplied templates. Keep any existing records. From the toolkit root,
+run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Give me the checkout path and actual result in this chat. If it passed,
+ask what I’d like the Queen to work on first.
 ```
-
-Send the [first brief](#give-the-queen-her-first-brief) in the local session.
-[OpenAI’s Codex setup guide](https://github.com/openai/codex#quickstart)
 
 ## Claude Desktop
 
-Open **Code** in the Claude desktop app. Under the prompt box, choose the
-environment in the **Local** group. Open the folder selector beside it, select
-**Open folder…**, and choose the cloned `monarchy` folder. Send the
-[first brief](#give-the-queen-her-first-brief) in that Code session.
-[Claude Code desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart)
+Open **Code**, choose a **Local** environment, and use **Open folder…** to pick
+an empty folder or your Monarchy checkout. Paste this into the **Code prompt
+box**. [Claude Desktop setup](https://code.claude.com/docs/en/desktop-quickstart)
+
+```prompt
+Prepare Monarchy in this local Claude Code session. Work in the folder
+I selected. Use the Monarchy checkout if it’s here. Otherwise clone
+https://github.com/tylerhuntington/monarchy.git into a new monarchy
+subfolder of the empty folder.
+
+Read the toolkit’s AGENTS.md, roles/queen.md and docs/quickstart.md.
+Create .monarchy/court.json and .monarchy/leadership.md from the templates
+only if missing. From the toolkit root, run
+python3 -B bin/monarchy.py check --court .monarchy/court.json.
+
+Tell me the checkout path and the actual result here. If it passed, ask
+for my first task. Keep setup in this Code conversation.
+```
 
 ## Give the Queen her first brief
 
-Paste this into the conversation you opened in your app.
+A fresh setup reports `"valid": true` and `"tasks": 0`. The task count comes from
+the watch list, so a reused checkout can have entries. If setup stops, the agent
+can tell you which step needs attention in the same chat.
 
-```text
-Act as the Queen for a read-only orientation to this Monarchy checkout.
-Read AGENTS.md and roles/queen.md. From the toolkit root, run:
-python3 -B bin/monarchy.py check --court examples/court.json
-Report the actual result here. Who would coordinate my next assignment,
-and where would I receive the checked result? Cite the relevant role file.
-Keep this exercise in this session. Leave project files untouched.
-```
-
-Look for `"valid": true` and `"tasks": 0` in the reply. Zero is expected because
-the sample watch list is empty. The role file should explain that the Secretary
-coordinates assignments and the Queen brings checked results back to this
-conversation. If Python cannot find `bin/monarchy.py`, reopen the toolkit root,
-the folder containing `AGENTS.md`, `bin/` and `roles/`, then repeat the brief.
-
-To see how a task moves between roles, read [Meet the Royalty](/docs/how-it-works).
-For the scope of the runtime and its native session checks, read
-[implementation limits](/docs/limits).
+Tell the Queen what you want to learn about your project. For example, “Find
+where CSV exports are built and show me the relevant files.” For delivery to a
+separate agent in Conductor Cloud, answer the Queen’s setup questions in the
+same chat. [Toolkit runtime setup](https://github.com/tylerhuntington/monarchy/blob/2f67b31eb5c0a5f63539d1de29e1a933a9ace4fe/docs/runtime.md)

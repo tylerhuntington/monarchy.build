@@ -4,6 +4,9 @@ import remarkGfm from "remark-gfm";
 import { codeToHtml, bundledLanguages } from "shiki";
 import { CopyButton } from "./copy-button";
 import { headingId, normalizeDocLink } from "@/lib/docs.mjs";
+
+const blockLabels: Record<string, string> = { text: "Plain text", prompt: "Prompt" };
+
 function textOf(node: ReactNode): string {
   return Children.toArray(node)
     .map((child) =>
@@ -22,13 +25,18 @@ async function CodeBlock({ children }: { children?: ReactNode }) {
   const text = textOf(element?.props.children ?? children).replace(/\n$/, "");
   const requested =
     element?.props.className?.replace("language-", "") ?? "text";
+  const isPrompt = requested === "prompt";
   const lang = requested in bundledLanguages ? requested : "text";
   const html = await codeToHtml(text, { lang, theme: "github-light" });
   return (
-    <div className="code-block">
+    <div className={isPrompt ? "code-block prompt-block" : "code-block"}>
       <div className="code-label">
-        <span>{requested === "text" ? "Plain text" : requested}</span>
-        <CopyButton text={text} />
+        <span>{blockLabels[requested] ?? requested}</span>
+        <CopyButton
+          text={text}
+          label={isPrompt ? "Copy prompt" : undefined}
+          showLabel={isPrompt}
+        />
       </div>
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </div>

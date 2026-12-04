@@ -4,9 +4,11 @@ import { Check, Copy } from "lucide-react";
 export function CopyButton({
   text,
   label = "Copy code",
+  showLabel = false,
 }: {
   text: string;
   label?: string;
+  showLabel?: boolean;
 }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   async function copy() {
@@ -26,6 +28,7 @@ export function CopyButton({
       title={label}
     >
       {state === "copied" ? <Check size={15} /> : <Copy size={15} />}
+      {showLabel && <span>{state === "copied" ? "Copied" : label}</span>}
       <span className="sr-only" role="status">
         {state === "copied"
           ? "Copied to clipboard"
