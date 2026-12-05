@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { docsLinkProps } from "@/lib/docs-link";
+import { externalLinkProps } from "@/lib/docs-link";
 import { getDocs, getHeadings, type Doc } from "@/lib/docs.mjs";
 import { Markdown } from "./markdown";
 export function DocPage({ doc }: { doc: Doc }) {
@@ -20,7 +20,7 @@ export function DocPage({ doc }: { doc: Doc }) {
           </p>
           <h1 id={titleId}>{doc.title}</h1>
           <p className="doc-description">{doc.description}</p>
-          <a {...docsLinkProps} className="doc-source" href={doc.sourceUrl}>
+          <a {...externalLinkProps} className="doc-source" href={doc.sourceUrl}>
             {doc.kind === "adapted" ? "Adapted from toolkit" : "Toolkit source"}{" "}
             · {doc.sourceRevision.slice(0, 7)} <ArrowUpRight size={11} />
           </a>
@@ -32,12 +32,12 @@ export function DocPage({ doc }: { doc: Doc }) {
         />
         <nav className="doc-pagination" aria-label="Previous and next guide">
           {previous && (
-            <Link {...docsLinkProps} href={href(previous.slug)}>
+            <Link href={href(previous.slug)}>
               <span>PREVIOUS</span>← {previous.title}
             </Link>
           )}
           {next && (
-            <Link {...docsLinkProps} href={href(next.slug)}>
+            <Link href={href(next.slug)}>
               <span>NEXT</span>
               {next.title} →
             </Link>
@@ -50,7 +50,6 @@ export function DocPage({ doc }: { doc: Doc }) {
           .filter((x) => x.level > 1 && x.level < 4)
           .map((heading) => (
             <a
-              {...docsLinkProps}
               key={heading.id}
               href={`#${heading.id}`}
               data-level={heading.level}
@@ -58,11 +57,11 @@ export function DocPage({ doc }: { doc: Doc }) {
               {heading.text}
             </a>
           ))}
-        <a {...docsLinkProps} className="toc-source" href={doc.sourceUrl}>
+        <a {...externalLinkProps} className="toc-source" href={doc.sourceUrl}>
           View toolkit source ↗
         </a>
         <a
-          {...docsLinkProps}
+          {...externalLinkProps}
           href="https://github.com/tylerhuntington/monarchy.build/issues"
         >
           Report a docs issue ↗

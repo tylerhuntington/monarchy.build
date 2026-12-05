@@ -55,7 +55,7 @@ export default function Home() {
         >
           <div className="section-kicker">
             <span id="court-heading">
-              A little hierarchy. A lot less tab fatigue.
+              A little hierarchy. A lot less context switching.
             </span>
             <span className="mono subtle">YOUR FLEET AT WORK</span>
           </div>

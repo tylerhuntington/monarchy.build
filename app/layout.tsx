@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Header, SkipToContent } from "@/components/header";
+import { Header } from "@/components/header";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://monarchy.build"),
@@ -32,7 +32,7 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body>
-        <SkipToContent />
+        <a className="skip-link" href="#main">Skip to content</a>
         <Header />
         {children}
       </body>

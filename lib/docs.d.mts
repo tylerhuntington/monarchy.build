@@ -25,6 +25,7 @@ export const docGroups: { title: string; slugs: string[] }[];
 export function headingId(text: string): string;
 export function getHeadings(body: string): DocHeading[];
 export function normalizeDocLink(href: string, sourcePath: string): string;
+export function isExternalDocLink(href: string): boolean;
 export function getDocs(): Doc[];
 export function getDoc(slug: string): Doc | undefined;
 export function getSearchIndex(): Pick<

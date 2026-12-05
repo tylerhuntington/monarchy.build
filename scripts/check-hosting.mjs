@@ -129,8 +129,11 @@ try {
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;",
     })[character]);
     assert.equal(heading, escaped, `${path}: expected guide, not a fallback page`);
-    for (const [link] of body.matchAll(/<a\b[^>]*\shref="[^"]*"[^>]*>/g)) {
-      assert.match(link, /\starget="_blank"/, `${path}: expected a new tab for ${link}`);
+    for (const [link, href] of body.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>/g)) {
+      const destination = new URL(href, new URL(path, base));
+      const onSite = [base.host, "monarchy.build", "www.monarchy.build"].includes(destination.host);
+      const externalWebLink = !onSite && ["http:", "https:"].includes(destination.protocol);
+      assert.equal(/\starget="_blank"/.test(link), externalWebLink, `${path}: wrong tab behavior for ${href}`);
     }
   }
   const redirect = await request("/docs");

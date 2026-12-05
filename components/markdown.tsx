@@ -2,9 +2,9 @@ import { Children, isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { codeToHtml, bundledLanguages } from "shiki";
-import { docsLinkProps } from "@/lib/docs-link";
+import { externalLinkProps } from "@/lib/docs-link";
 import { CopyButton } from "./copy-button";
-import { headingId, normalizeDocLink } from "@/lib/docs.mjs";
+import { headingId, isExternalDocLink, normalizeDocLink } from "@/lib/docs.mjs";
 
 const blockLabels: Record<string, string> = { text: "Plain text", prompt: "Prompt" };
 
@@ -62,7 +62,6 @@ export function Markdown({
     return (
       <Tag id={id}>
         <a
-          {...docsLinkProps}
           id={previousHeadingIds?.[id]}
           className="heading-link"
           href={`#${id}`}
@@ -87,11 +86,11 @@ export function Markdown({
           h4: ({ children }) => heading(4, children),
           h5: ({ children }) => heading(5, children),
           h6: ({ children }) => heading(6, children),
-          a: ({ href, children }) => (
-            <a {...docsLinkProps} href={normalizeDocLink(href ?? "", sourcePath)}>
-              {children}
-            </a>
-          ),
+          a: ({ href, children }) => {
+            const destination = normalizeDocLink(href ?? "", sourcePath);
+            const linkProps = isExternalDocLink(destination) ? externalLinkProps : {};
+            return <a href={destination} {...linkProps}>{children}</a>;
+          },
           pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
           table: ({ children }) => (
             <div className="table-wrap">

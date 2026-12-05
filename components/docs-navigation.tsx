@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Search, X } from "lucide-react";
-import { docsLinkProps } from "@/lib/docs-link";
 type Entry = {
   slug: string;
   title: string;
@@ -98,7 +97,6 @@ export function DocsNavigation({
             const href = slug === "introduction" ? "/docs/" : `/docs/${slug}/`;
             return (
               <Link
-                {...docsLinkProps}
                 key={slug}
                 href={href}
                 aria-current={
@@ -190,7 +188,6 @@ export function DocsNavigation({
           {results.length ? (
             results.map(({ entry }) => (
               <Link
-                {...docsLinkProps}
                 className="search-result"
                 key={entry.slug}
                 href={
@@ -214,7 +211,7 @@ export function DocsNavigation({
           )}
         </div>
         <p className="search-hint">
-          Tab to a result · Enter to open in a new tab · Esc to close
+          Tab to a result · Enter to open · Esc to close
         </p>
       </dialog>
     </>

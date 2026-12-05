@@ -8,6 +8,7 @@ import {
   getHeadings,
   headingId,
   normalizeDocLink,
+  isExternalDocLink,
   docGroups,
   getSearchIndex,
   sourceRevision,
@@ -87,6 +88,15 @@ test("links use local docs when available and immutable source for other files",
     "https://example.com/a?q=1#b",
   );
   assert.equal(normalizeDocLink("javascript:alert(1)", "docs/skills.md"), "#");
+});
+
+test("only off-site web destinations open a new tab after resolving Markdown links", () => {
+  for (const href of ["/", "#setup", "?view=all", "runtime.md", "https://monarchy.build/docs/", "//www.monarchy.build/docs/", "mailto:hello@example.com"]) {
+    assert.equal(isExternalDocLink(normalizeDocLink(href, "docs/quickstart.md")), false, href);
+  }
+  for (const href of ["../templates/handoff.md", "https://github.com/", "//example.com/page", "https://monarchy.build.example.com/"]) {
+    assert.equal(isExternalDocLink(normalizeDocLink(href, "docs/quickstart.md")), true, href);
+  }
 });
 
 test("all local documentation links and fragments resolve", () => {
