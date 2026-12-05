@@ -27,7 +27,7 @@ export function Header() {
             href="/docs/"
             aria-current={isDocs ? "page" : undefined}
           >
-            Documentation
+            Docs
           </Link>
           <a {...githubLinkProps} href="https://github.com/tylerhuntington/monarchy">
             GitHub <ArrowUpRight size={13} />
@@ -53,7 +53,7 @@ export function Header() {
           aria-label="Mobile navigation"
         >
           <Link href="/docs/" onClick={() => setOpen(false)}>
-            Documentation
+            Docs
           </Link>
           <Link
             href="/docs/quickstart/"
