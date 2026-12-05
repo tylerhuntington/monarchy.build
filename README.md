@@ -16,7 +16,7 @@ npm run dev
 ```
 
 Open http://localhost:3000. The homepage shows how a request moves from the Queen
-through the Secretary and 00-Agents, then back to your conversation. `/docs/`
+through the Emissary and 00-Agents, then back to your conversation. `/docs/`
 contains the guides and CLI reference.
 
 ## Check a change

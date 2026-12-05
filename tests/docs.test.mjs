@@ -66,10 +66,10 @@ test("heading IDs ignore code examples and retain inline-code text", () => {
 test("links use local docs when available and immutable source for other files", () => {
   assert.equal(
     normalizeDocLink(
-      "runtime.md#give-the-secretary-a-brief",
+      "runtime.md#give-the-emissary-a-brief",
       "docs/quickstart.md",
     ),
-    "/docs/runtime#give-the-secretary-a-brief",
+    "/docs/runtime#give-the-emissary-a-brief",
   );
   assert.equal(
     normalizeDocLink("../docs/README.md", "roles/queen.md"),
@@ -158,9 +158,9 @@ test("sync preserves adapted prose and requires review when its toolkit source c
   const script = path.resolve("scripts/sync-docs.mjs");
   const hash = (body) => createHash("sha256").update(body).digest("hex");
   const original =
-    "# Start a court\n\n```sh\nmonarchy --court example.json\n```\n";
+    "# Set up the royalty\n\n```sh\nmonarchy --royalty example.json\n```\n";
   const adapted =
-    "# Build your fleet\n\n```sh\nmonarchy --court example.json\n```\n";
+    "# Build your fleet\n\n```sh\nmonarchy --royalty example.json\n```\n";
   try {
     mkdirSync(upstream, { recursive: true });
     mkdirSync(path.join(website, "content/docs"), { recursive: true });

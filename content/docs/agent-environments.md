@@ -19,11 +19,13 @@ Prepare Monarchy in this local Claude Code session. Work in the folder
 I selected. Use the Monarchy checkout if it’s here. Otherwise clone
 https://github.com/tylerhuntington/monarchy.git into a new monarchy
 subfolder of the empty folder.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 Read the toolkit’s AGENTS.md, roles/queen.md and docs/quickstart.md.
-Create .monarchy/court.json and .monarchy/leadership.md from the templates
+Create .monarchy/royalty.json and .monarchy/leadership.md from the templates
 only if missing. From the toolkit root, run
-python3 -B bin/monarchy.py check --court .monarchy/court.json.
+python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Tell me the checkout path and the actual result here. If it passed, ask
 for my first task. Keep setup in this Code conversation.
@@ -39,11 +41,13 @@ session opened in that folder. [Codex setup](https://github.com/openai/codex#qui
 Set up Monarchy in the folder open in this Codex session. Reuse an existing
 Monarchy checkout here, or clone https://github.com/tylerhuntington/monarchy.git
 into a new monarchy subfolder in the empty folder I selected.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 Read AGENTS.md, roles/queen.md and docs/quickstart.md in the toolkit.
-Create the missing .monarchy/court.json and .monarchy/leadership.md from
+Create the missing .monarchy/royalty.json and .monarchy/leadership.md from
 the supplied templates. Keep any existing records. From the toolkit root,
-run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+run python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Give me the checkout path and actual result in this chat. If it passed,
 ask what I’d like the Queen to work on first.
@@ -59,11 +63,13 @@ Set up Monarchy for me in this T3 thread. Use the toolkit if it’s already
 open here. Otherwise clone https://github.com/tylerhuntington/monarchy.git
 into a fresh monarchy folder in this thread’s scratch space. Keep an
 unrelated project untouched.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 From the toolkit root, read AGENTS.md and roles/queen.md. Follow
-docs/quickstart.md to create the missing .monarchy/court.json and
+docs/quickstart.md to create the missing .monarchy/royalty.json and
 .monarchy/leadership.md from their templates. Preserve existing records.
-Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+Run python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Tell me where the checkout is and what the check actually returned. If it
 passed, ask what project I’d like help with. Keep setup in this thread.
@@ -81,11 +87,13 @@ Set up Monarchy for me in this Conductor (Local) chat. Check that
 CONDUCTOR_IS_LOCAL is 1 before creating files. If it is 0, point me to
 the Cloud recipe instead. Work in the Monarchy worktree at
 CONDUCTOR_WORKSPACE_PATH. Leave my original checkout untouched.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 Read AGENTS.md and roles/queen.md here. Create .monarchy/ and copy
-examples/court.json to .monarchy/court.json and templates/leadership.md
+examples/royalty.json to .monarchy/royalty.json and templates/leadership.md
 to .monarchy/leadership.md only where the destination is missing.
-Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+Run python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Tell me the worktree path and the actual result. If it passed, ask which
 local project and read-only task I want to start with. Use Conductor’s
@@ -96,7 +104,7 @@ bring the result back here.
 Local workspaces have their own working files. Conductor can coordinate local
 agents through the app. Monarchy’s CLI for tracking assignments and delivering
 them to other sessions runs against Conductor Cloud.
-[Local agent controls](https://www.conductor.build/changelog/0.95.0-agents-that-manage-your-local-workspaces) · [Monarchy’s Conductor integration](https://github.com/tylerhuntington/monarchy/blob/2f67b31eb5c0a5f63539d1de29e1a933a9ace4fe/docs/conductor.md)
+[Local agent controls](https://www.conductor.build/changelog/0.95.0-agents-that-manage-your-local-workspaces) · [Monarchy’s Conductor integration](/docs/conductor)
 
 ## Conductor Cloud
 
@@ -111,16 +119,18 @@ CONDUCTOR_IS_LOCAL is 0 before creating files. If it is 1, point me to
 the Local recipe instead. Work in the Linux checkout at
 CONDUCTOR_WORKSPACE_PATH. Run the setup there so the Queen’s records
 stay with this cloud workspace.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 Read AGENTS.md and roles/queen.md here. Create .monarchy/ and copy
-examples/court.json to .monarchy/court.json and templates/leadership.md
+examples/royalty.json to .monarchy/royalty.json and templates/leadership.md
 to .monarchy/leadership.md only where the destination is missing.
-Run python3 -B bin/monarchy.py check --court .monarchy/court.json.
+Run python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Report the actual result here. If it passed, ask which project and
 read-only task I want. After I answer, follow this checkout’s
 docs/conductor.md and docs/runtime.md. Confirm the required settings
-with me, verify the Secretary and task sessions, then have the Secretary
+with me, verify the Emissary and task sessions, then have the Emissary
 deliver the assignment and bring the checked result back to this chat.
 If the CLI cannot reach a required session, tell me which step is blocked.
 ```
@@ -139,11 +149,13 @@ Set up Monarchy from this local Orca workspace. If its worktree is the
 toolkit, use it. Otherwise clone https://github.com/tylerhuntington/monarchy.git
 into a separate writable folder outside the project worktree. Leave the
 project itself alone.
+When creating .monarchy/royalty.json, copy an existing Monarchy watch list
+if there is one. Use the empty example for a fresh setup.
 
 In the toolkit, read AGENTS.md, roles/queen.md and docs/quickstart.md.
-Create .monarchy/court.json and .monarchy/leadership.md from the templates
+Create .monarchy/royalty.json and .monarchy/leadership.md from the templates
 where missing. Keep existing records. From the toolkit root, run
-python3 -B bin/monarchy.py check --court .monarchy/court.json.
+python3 -B bin/monarchy.py check --royalty .monarchy/royalty.json.
 
 Reply here with the checkout path and actual result. If it passed, ask
 which project I want to work on. Keep setup in this workspace session.
@@ -158,4 +170,4 @@ can tell you which step needs attention in the same chat.
 Tell the Queen what you want to learn about your project. For example, “Find
 where CSV exports are built and show me the relevant files.” For delivery to a
 separate agent in Conductor Cloud, answer the Queen’s setup questions in the
-same chat. [Toolkit runtime setup](https://github.com/tylerhuntington/monarchy/blob/2f67b31eb5c0a5f63539d1de29e1a933a9ace4fe/docs/runtime.md)
+same chat. [Toolkit runtime setup](/docs/runtime)

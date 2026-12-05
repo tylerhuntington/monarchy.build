@@ -1,6 +1,6 @@
 # Skills for your fleet
 
-The Queen takes the request. The Secretary keeps the work moving. 00-Agents do the
+The Queen takes the request. The Emissary keeps the work moving. 00-Agents do the
 work. Skills give each of them a repeatable way to handle the moments where
 coordination tends to fall apart.
 
@@ -35,7 +35,7 @@ contains a `SKILL.md`, a small output reference, optional-client metadata in
 and records each skill's version. There are no separate copies for each client.
 
 Some clients discover `.agents/skills` directly. For a 00-Agent whose client
-lacks discovery, the Secretary includes the selected `SKILL.md` and referenced
+lacks discovery, the Emissary includes the selected `SKILL.md` and referenced
 files in its assignment. Reading these files starts
 no processes and changes no host settings. The OpenAI metadata permits implicit
 invocation where supported; it is not an integration test for other clients.
@@ -60,7 +60,7 @@ or claim a local draft was persisted.
 
 Only dispatch, steering and other explicitly authorized steps can change live
 work. A 00-Agent package carries the brief's authority references; it cannot grant
-new authority itself. 00-Agents report through the Secretary, and the Queen keeps
+new authority itself. 00-Agents report through the Emissary, and the Queen keeps
 the owner's conversation in one place.
 
 ## Pack a 00-Agent's bag
@@ -168,7 +168,7 @@ question and an answer. These skills are written for Monarchy; they do not copy
 First Mate's home-directory helpers or assume its runtime is installed.
 
 Your fleet can grow without adding more conversations for you to manage. The
-Queen, Secretary and 00-Agents each have a job. The paperwork should earn its place.
+Queen, Emissary and 00-Agents each have a job. The paperwork should earn its place.
 
 [firstmate-skills]: https://github.com/kunchenguid/firstmate/tree/427056c4181c41074ad24f051f79919330df0fa5/.agents/skills
 [firstmate-host]: https://github.com/kunchenguid/firstmate/blob/427056c4181c41074ad24f051f79919330df0fa5/docs/supervision-host.md

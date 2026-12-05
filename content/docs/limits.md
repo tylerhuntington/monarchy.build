@@ -1,17 +1,17 @@
 # Current limits
 
 Monarchy supplies role instructions, twelve core skills, and an opt-in orchestration
-runtime. You still need an active Secretary to coordinate the work. Installing
+runtime. You still need an active Emissary to coordinate the work. Installing
 the package starts no agents, hooks, or background service.
 
 | Included | Boundary |
 | --- | --- |
-| Queen, Secretary, and 00-Agent instructions | Agents must follow them; they are not access controls. |
+| Queen, Emissary, and 00-Agent instructions | Agents must follow them; they are not access controls. |
 | Twelve core skills and checked 00-Agent packages | Package tests check integrity and contracts; model-driven skill scenarios remain unrun. |
 | Private SQLite records for tasks, reports, decisions, and outcomes | Survive local process restarts; host-loss recovery needs a separate backup or durable volume. |
 | Assignment generations and operation admission | Fence stale writes through the record API; do not stop native sessions or subprocesses. |
 | Conductor message delivery and native report ingestion | Require explicit commands and verified team membership; do not authenticate new owner authority. |
-| Queen and Secretary pull inboxes | Presenting a result does not acknowledge it. No automatic prompt-safe forwarding. |
+| Queen and Emissary inboxes and bounded forwards | Opening an inbox keeps its entries pending. A forward requires a verified route and a known, clear prompt. |
 | Source-bound completion review | Checks the submitted evidence contract; the reviewer must perform the actual checks. |
 | Conductor session and GitHub PR observation | Does not verify test results, merge queues, deployment health, or completion. |
 | Pinned First Mate source and isolated compatibility test | Reference distribution, not the engine that runs Monarchy. |
@@ -24,7 +24,8 @@ after it exits.
 
 The current [Conductor adapter](conductor-transport.md) targets cloud sessions.
 It cannot verify the agent type from session readback, prove human authority from
-missing sender markers, or observe whether the Queen has an open decision prompt.
+missing sender markers, or observe whether the Queen has an open decision prompt. The Emissary uses
+[opt-in prompt hooks](prompt-hooks.md) only after that host integration is qualified.
 The CLI can enable fast mode but cannot explicitly disable it, so new-session
 requests with `fast_mode=False` are held. Workspace creation remains a host action.
 
@@ -35,10 +36,10 @@ cross-workspace reports and a verified read-only result. It does not qualify
 unattended operation or native owner authentication. These remain separate gates
 in [the adoption plan](planning/firstmate-adoption.md).
 
-The PISCES implementation has additional reporting, forwarding, hook, and delivery
-integrations. Those remain in PISCES. This release neither replaces them nor carries
-over their authority grants, credentials, model choices, staging limits, or
-production permissions.
+The Emissary can use [bounded follow-up checks](cadence.md) and select eligible
+[backlog work](backlog.md) under a project-specific grant. A wait returns a
+wake-up request for the host. The runtime starts no scheduler. Authority,
+credentials and deployment permissions stay with each project.
 
 Keep the runtime database outside the source checkout and retain it with a
 SQLite-consistent backup procedure. Private handoffs and the observer's

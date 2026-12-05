@@ -144,12 +144,12 @@ the Queen's checkout. `report_text(envelope)` validates and serializes this shap
 {
   "version": 1,
   "kind": "monarchy.report",
-  "court_id": "court-1",
+  "royalty_id": "installation-1",
   "task_id": "task-1",
   "attempt_id": "attempt-1",
   "report_id": "33333333-3333-4333-8333-333333333333",
   "sender_session_id": "recorded-worker-session",
-  "recipient_session_id": "recorded-secretary-session",
+  "recipient_session_id": "recorded-emissary-session",
   "report": {
     "status": "progress",
     "summary": "The requested check completed.",
@@ -171,9 +171,9 @@ report may include `source_revision`, which must be a full 40- or 64-character
 lowercase hexadecimal Git object ID. The coordinator verifies the evidence
 against that revision before accepting completion.
 
-`accept_report(event_id, court_id, recipient_binding, members)` fetches the native
+`accept_report(event_id, royalty_id, recipient_binding, members)` fetches the native
 event itself. `members` maps currently assigned sender session IDs to a binding
-plus `court_id`, `task_id`, `attempt_id`, and role (`worker` or `secretary`). The
+plus `royalty_id`, `task_id`, `attempt_id`, and the sender’s role. The
 caller builds this map from its canonical current assignments, excluding retired
 attempts. The adapter checks:
 

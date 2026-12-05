@@ -1,6 +1,6 @@
 # Build your fleet in Conductor
 
-Start with the Queen in one Monarchy cloud workspace. The Secretary works in
+Start with the Queen in one Monarchy cloud workspace. The Emissary works in
 that workspace and coordinates 00-Agents in separate project workspaces, one
 per independent task. Sequential stages can share a task workspace after a
 verified handoff.
@@ -16,22 +16,22 @@ that guide binds to. Cloning Monarchy creates none of them.
 ## Establish the leadership
 
 You start the Queen and give her the assignment. Within that authority, the
-Queen establishes a Secretary session in the same Monarchy workspace with the
+Queen establishes an Emissary session in the same Monarchy workspace with the
 selected profile, role instructions and team scope. She records both native
-session IDs in `.monarchy/leadership.md`. The Secretary verifies its assignment.
+session IDs in `.monarchy/leadership.md`. The Emissary verifies its assignment.
 
 The current CLI can enable fast mode but cannot explicitly disable it. The
 runtime therefore holds new-session requests with `fast_mode=False`. For that
 profile, use a separately created session and verify its observed fields before
 dispatch. Do not treat an omitted flag as proof of the requested setting.
 
-A new Queen or Secretary follows [succession](succession.md). Do not take over a
+A new Queen or Emissary follows [succession](succession.md). Do not take over a
 session because its title resembles a role, or supervise an existing workspace
 without a direct assignment or an authorized handover.
 
 ## Send a complete assignment
 
-In the Monarchy workspace, the Secretary prepares `.monarchy/task.md` from
+In the Monarchy workspace, the Emissary prepares `.monarchy/task.md` from
 `templates/brief.md`. It includes the contents of `roles/worker.md` and the
 project references the 00-Agent needs. A task workspace cannot assume access
 to the Monarchy checkout or the Queen's conversation.
@@ -65,13 +65,13 @@ Verify the repository, workspace/session relationship, observable profile fields
 and task scope before registering the task in the runtime journal. The native
 readback does not expose the agent type; missing fields remain unobserved. Native
 title or model labels do not prove billing entitlement or approval provenance.
-The observer's `.monarchy/court.json` is an optional watch list, not the runtime
+The observer's `.monarchy/royalty.json` is an optional watch list, not the runtime
 record. Do not change a model or billing route after failure without applicable
 authority.
 
 ## Move to the next stage
 
-The Secretary coordinates the [handoff](succession.md). It checks that the
+The Emissary coordinates the [handoff](succession.md). It checks that the
 outgoing agent has stopped writing and prepares `.monarchy/next-stage.md` with
 the role, brief, exact source, handoff, and checks. The incoming agent verifies
 its assignment before it writes.
@@ -98,7 +98,7 @@ route must hold when that state is open or unknown. Missing or ambiguous human
 provenance must not authorize expanded scope.
 
 The [observer](observer.md) returns changes to the active caller; it doesn't
-install a re-arm hook or wake a stopped agent. The Secretary must arrange the
+install a re-arm hook or wake a stopped agent. The Emissary must arrange the
 next bounded check and report degraded or interrupted supervision.
 
 ## Retire a workspace

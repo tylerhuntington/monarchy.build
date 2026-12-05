@@ -8,7 +8,7 @@ import {
   RotateCcw,
   Terminal,
 } from "lucide-react";
-import { CourtDemo } from "@/components/court-demo";
+import { RoyaltyDemo } from "@/components/royalty-demo";
 import { CopyButton } from "@/components/copy-button";
 import { Crown } from "@/components/brand";
 const clone = "git clone https://github.com/tylerhuntington/monarchy.git";
@@ -50,16 +50,16 @@ export default function Home() {
           </div>
         </section>
         <section
-          className="court-section page-width"
-          aria-labelledby="court-heading"
+          className="royalty-section page-width"
+          aria-labelledby="royalty-heading"
         >
-          <div className="section-kicker">
-            <span id="court-heading">
+          <div className="section-kicker" id="court-heading">
+            <span id="royalty-heading">
               A little hierarchy. A lot less context switching.
             </span>
             <span className="mono subtle">YOUR FLEET AT WORK</span>
           </div>
-          <CourtDemo />
+          <RoyaltyDemo />
         </section>
         <section
           className="principles page-width"
@@ -86,9 +86,9 @@ export default function Home() {
               <br /> Keep the decisions.
             </h2>
             <p>
-              The Secretary handles assignments, follow-ups, and reviews.
-              Your 00-Agents do the work. You make the calls that need your
-              judgment.
+              The Queen’s assistant, the Emissary, handles assignments, follow-ups,
+              and reviews. Your 00-Agents do the work. You make the calls that
+              need your judgment.
             </p>
             <Link href="/docs/skills/">
               See the skills <ArrowRight size={14} />
@@ -101,7 +101,7 @@ export default function Home() {
               <br /> Same fleet.
             </h2>
             <p>
-              When the Queen needs a fresh session, the Secretary arranges the
+              When the Queen needs a fresh session, the Emissary arranges the
               handoff. The next Queen checks what’s done and what’s still open,
               so you can skip the recap.
             </p>

@@ -1,9 +1,9 @@
 # Watch your agents
 
-The observer gives the Secretary a current view of registered task sessions and
+The observer gives the Emissary a current view of registered task sessions and
 pull requests. It reads Conductor and GitHub, then prints JSON. It never launches
 agents, sends messages, changes a PR, or decides that a task is done. The
-Secretary checks what changed and follows up with the assigned 00-Agent when
+Emissary checks what changed and follows up with the assigned 00-Agent when
 needed. You can ask the Queen for an update in your existing conversation.
 
 This observer is separate from [the Monarchy runtime](runtime.md). Its JSON watch
@@ -22,12 +22,15 @@ empty example:
 
 ```bash
 mkdir -p .monarchy
-cp examples/court.json .monarchy/court.json
+cp -n examples/royalty.json .monarchy/royalty.json
 ```
+
+On an existing installation, keep the registered tasks in your current watch
+list. The observer accepts its path through `--royalty`, regardless of its filename.
 
 The empty file is valid and makes no network requests. Before adding a task,
 replace every example identifier below with a real value. Put this shape in
-`.monarchy/court.json`:
+`.monarchy/royalty.json`:
 
 ```json
 {
@@ -53,9 +56,9 @@ one exists. Keep every field; unknown fields are rejected to catch typos.
 `stage`, `brief`, and `endpoint` must contain text. The observer retains their
 identity but doesn't open the brief or verify the endpoint.
 
-The Secretary updates `session_id` only after it has verified the handoff and
+The Emissary updates `session_id` only after it has verified the handoff and
 retained the evidence. Updating the watch list alone cannot transfer ownership.
-The observer checks the native session and workspace IDs. The Secretary verifies
+The observer checks the native session and workspace IDs. The Emissary verifies
 that the workspace belongs to `repo` when registering the task.
 
 ## Check once
@@ -63,13 +66,13 @@ that the workspace belongs to `repo` when registering the task.
 From the Monarchy checkout, validate the watch list without contacting either service:
 
 ```bash
-python3 bin/monarchy.py check --court .monarchy/court.json
+python3 bin/monarchy.py check --royalty .monarchy/royalty.json
 ```
 
 A valid file returns `"valid": true` and its task count. To read live state:
 
 ```bash
-python3 bin/monarchy.py status --court .monarchy/court.json
+python3 bin/monarchy.py status --royalty .monarchy/royalty.json
 ```
 
 The result has one row per task. Each row contains the session status, optional
@@ -87,7 +90,7 @@ From the same checkout, run a bounded watch:
 
 ```bash
 python3 bin/monarchy.py watch \
-  --court .monarchy/court.json \
+  --royalty .monarchy/royalty.json \
   --state .monarchy/watch.json \
   --interval 30 \
   --timeout 600
@@ -120,7 +123,7 @@ atomically. A lock prevents two watchers from using the same state at once.
 Use a separate state file for each team. Malformed or mismatched state produces
 an error instead of silently starting over.
 
-The Secretary reads the result and chooses the next authorized action. The
+The Emissary reads the result and chooses the next authorized action. The
 watch doesn't wake a stopped agent or install a background service. After a
 crash, read current status and compare it with retained task and handoff records:
 the state file is a change baseline, not a durable message queue or acceptance

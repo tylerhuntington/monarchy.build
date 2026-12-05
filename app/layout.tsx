@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   description:
-    "Build a fleet of coding agents through one conversation. Talk to the Queen while her Secretary coordinates your 00-Agents.",
+    "Build a fleet of coding agents through one conversation. Talk to the Queen while her Emissary coordinates your 00-Agents.",
   openGraph: {
     type: "website",
     siteName: "Monarchy",

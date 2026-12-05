@@ -1,10 +1,10 @@
 # Working on monarchy.build
 
 This repository owns Monarchy's public Next.js site. The toolkit lives at
-https://github.com/tylerhuntington/monarchy. Use Queen, Secretary and 00-Agents
+https://github.com/tylerhuntington/monarchy. Use Queen, Emissary and 00-Agents
 (singular: 00-Agent). Use “Meet the Royalty” for the roles guide and “build a
 fleet” for the wider framing. Keep the Queen as the reader’s single conversation;
-the Secretary coordinates work behind the scenes. Preserve real command, API and
+the Emissary coordinates work behind the scenes. Preserve real command, API and
 file identifiers even when they use older terminology. Keep the wit light and the
 instructions direct.
 
