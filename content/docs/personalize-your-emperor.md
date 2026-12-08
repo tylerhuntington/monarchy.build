@@ -1,7 +1,5 @@
 # Personalize your emperor
 
-Set Your Royal Preferences
-
 How long should a release approval last? Set the window once in your private profile. A project can shorten it, and each seat can see where the effective value came from.
 
 ## Choose a starting point
