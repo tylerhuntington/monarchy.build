@@ -48,13 +48,13 @@
       ]
     },
     {
-      "slug": "personalize-your-empire",
-      "title": "Personalize your empire",
-      "description": "Set a time zone and give each role its own standing instructions.",
+      "slug": "personalize-your-emperor",
+      "title": "Personalize your emperor",
+      "description": "Set Your Royal Preferences",
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "monarchy/preferences.py",
-      "sha256": "9f492c21221a26515cd2c36557914aed895178f511fcc990250520783aa6b829",
+      "sha256": "7c526a4cefa100d4c98cf21037a0ab06fc98f970746b362bee4233184b6fdaa5",
       "sourceSha256": "30e5c4dc6e12f287d5d895ffe55f272fb56eb94086de72eb64ee30f437e494c0",
       "derivedFrom": [
         {

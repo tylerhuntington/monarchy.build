@@ -1,4 +1,6 @@
-# Personalize your empire
+# Personalize your emperor
+
+Set Your Royal Preferences
 
 Give each role a standing preference once. For example, the Queen can use your time zone while a 00-Agent adds units to measurements in its reports. Both preferences belong in one private file.
 
