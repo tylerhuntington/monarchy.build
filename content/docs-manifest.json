@@ -48,6 +48,38 @@
       ]
     },
     {
+      "slug": "personalize-your-empire",
+      "title": "Personalize your empire",
+      "description": "Set a time zone and give each role its own standing instructions.",
+      "section": "Start here",
+      "kind": "authored",
+      "sourcePath": "monarchy/preferences.py",
+      "sha256": "9f492c21221a26515cd2c36557914aed895178f511fcc990250520783aa6b829",
+      "sourceSha256": "30e5c4dc6e12f287d5d895ffe55f272fb56eb94086de72eb64ee30f437e494c0",
+      "derivedFrom": [
+        {
+          "path": "monarchy/preferences.py",
+          "sha256": "30e5c4dc6e12f287d5d895ffe55f272fb56eb94086de72eb64ee30f437e494c0"
+        },
+        {
+          "path": "docs/configuration.md",
+          "sha256": "290c42654812109a0406011ff634abeccce8982ef8cf1146ce07a38c680194d7"
+        },
+        {
+          "path": "monarchy/orders.py",
+          "sha256": "e4f301a17e304ce292bf8226a7173d2722ef1e641e282fe634953709303d36ac"
+        },
+        {
+          "path": "monarchy/config.py",
+          "sha256": "2d1c8566c4ee0f76a4103f8f356efa16c24b795fd10d492d96596638af76d0ba"
+        },
+        {
+          "path": "monarchy/__main__.py",
+          "sha256": "408ac259522b5e9bdc79260142460bfaf7ecf2569eaf582a923a7705fc0d55f2"
+        }
+      ]
+    },
+    {
       "slug": "agent-environments",
       "title": "Start Monarchy in your coding app",
       "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor (Local), Conductor Cloud or Orca.",
