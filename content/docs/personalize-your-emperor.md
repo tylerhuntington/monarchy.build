@@ -1,6 +1,6 @@
 # Personalize your emperor
 
-How long should a release approval last? Set the window once in your private profile. A project can shorten it, and each seat can see where the effective value came from.
+How long should a release approval last? Set the window once in your private profile. A project can shorten the window for its seats.
 
 ## Choose a starting point
 
@@ -18,14 +18,14 @@ Open `examples/preferences.json` in the Monarchy toolkit checkout. This example 
 }
 ```
 
-From the toolkit checkout, validate the file and ask which setting won.
+From the toolkit checkout, validate the file and inspect the effective approval window.
 
 ```sh
 python3 bin/monarchy.py check --preferences examples/preferences.json
 python3 -m monarchy config explain policy.production.validity_minutes --owner examples/preferences.json
 ```
 
-Look for `"valid": true` in the first result. The second reports a value of `43` and identifies the owner’s explicit setting. The standard preset supplies 90 minutes when you omit the override. You can also start from `cautious` or `ship-fast` and change individual settings.
+Look for `"valid": true` in the first result. The second reports `43`. In `effective_sources`, the layer is `owner` and the kind is `explicit`. The standard preset supplies 90 minutes when you omit the override. You can also start from `cautious` or `ship-fast` and change individual settings.
 
 ## Tighten a project requirement
 
@@ -43,9 +43,9 @@ python3 -m monarchy config explain policy.production.validity_minutes \
   --owner examples/preferences.json --project "${PROJECT_PREVIEW:?}"
 ```
 
-The effective window is now 12 minutes. The output lists the owner and project inputs. If a session asks for a longer window, the shorter requirement still wins. Spending caps work the same way. Required evidence accumulates across layers.
+The effective window is now 12 minutes. The output lists the inputs it considered. In `effective_sources`, the `project` layer supplies the 12-minute window. If a later override asks for a longer window, the project’s shorter window still applies unless the owner authorized that change. Spending caps work the same way. Required evidence accumulates across layers.
 
-Defaults, owner settings, project settings and session overrides are applied in that order. To loosen an unlocked requirement, the approved owner profile must name the repository, receiving layer, key and exact change. An owner lock rules out exceptions for that key. See the [risk settings and exception example](../docs/configuration.md#draft-risk-preferences).
+For risk settings, Monarchy applies defaults first, then owner settings, project settings and overrides. A stored override applies across sessions, either to the whole royalty or to a named project. To loosen an unlocked requirement, the approved owner profile must name the repository, receiving layer, key and exact change. An owner lock rules out exceptions for that key. See the [risk settings and exception example](../docs/configuration.md#draft-risk-preferences).
 
 ## See what each role receives
 
