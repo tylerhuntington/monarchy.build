@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/tylerhuntington/monarchy",
-  "revision": "fc980e1affe5e50e16398ddbc1cd30182f10404e",
+  "revision": "137fe44f3b5a55e602a05ecaa5865c8c48f514f6",
   "documents": [
     {
       "slug": "introduction",
@@ -54,40 +54,40 @@
       "section": "Start here",
       "kind": "authored",
       "sourcePath": "monarchy/preferences.py",
-      "sha256": "5ec290115a84cd5a53540a8f19bc0d2dbac889f508ac271f9284e1645bd3e2d3",
-      "sourceSha256": "48a5003c297e5ceddb4ba35b7a7d7de24ae0c3b092638cced357d1cbd3a6a16d",
+      "sha256": "83d9178361297688e3be94185ef93f499e9f214f0ad8a5faf8f20d77999e19cf",
+      "sourceSha256": "22d378b08b25b8f09966e47f27e949275d7a0edd7335b2847f4a5c6658e44b46",
       "derivedFrom": [
         {
           "path": "monarchy/preferences.py",
-          "sha256": "48a5003c297e5ceddb4ba35b7a7d7de24ae0c3b092638cced357d1cbd3a6a16d"
+          "sha256": "22d378b08b25b8f09966e47f27e949275d7a0edd7335b2847f4a5c6658e44b46"
         },
         {
           "path": "docs/configuration.md",
-          "sha256": "b23634d59fa63b15d8cf571a3c7992ffdb5f3333c70c7f26832c0450b450ac1a"
+          "sha256": "991d23f060cbead3f902aef5503f42ff7d149b44ceeb10bd64e5267833e0db22"
         },
         {
           "path": "monarchy/orders.py",
-          "sha256": "e4f301a17e304ce292bf8226a7173d2722ef1e641e282fe634953709303d36ac"
+          "sha256": "e9e0ba67090550a06a5dc66f675e73b89788b0c2c570274c345fa4df5130b179"
         },
         {
           "path": "monarchy/config.py",
-          "sha256": "d6aadb34670cc2d937a2db35c62d91c0b87de5f6421506d0d02e587498b80137"
+          "sha256": "d3be0123e27e70e9e2582415ff24475bd946998e659d6b75557b5c1787614409"
         },
         {
           "path": "monarchy/__main__.py",
-          "sha256": "1f34adc72d56b96e5e95cc53219a1181c8167540fe1d4d3b7e12ccdaa539aa4e"
+          "sha256": "def770f42b290baf1174d3cbc2d3cb9c7c87f0129ad2da37878afef0b61d29b5"
         },
         {
           "path": "bin/monarchy.py",
-          "sha256": "03a6d21f91fcb249fd91c7cc979e50581fe864d65e86a523fbc54e9c0ca57e70"
+          "sha256": "d8fe63a726028f34559e6da3614e357cb451040062a664bf77d94b479a81dd52"
         },
         {
           "path": "examples/preferences.json",
-          "sha256": "49fd71d79d1b1404406761d24d07ddaf917497c092037778748d97eea7055f13"
+          "sha256": "63e6955fe5988297b319221ace77e12f0ef33c0c045ae2ae62d51d8533edddc9"
         },
         {
           "path": ".monarchy/preferences.schema.json",
-          "sha256": "a314df7bb395b140ff5c6306f41c3a18e6828d2c8e8dde8640da002cb0b1d68e"
+          "sha256": "aa1d4470ca2b11f8f6123c6842dddadcc69128faf926d1d28923dc40bbf5e5be"
         }
       ]
     },
@@ -191,7 +191,7 @@
         },
         {
           "path": "docs/configuration.md",
-          "sha256": "b23634d59fa63b15d8cf571a3c7992ffdb5f3333c70c7f26832c0450b450ac1a"
+          "sha256": "991d23f060cbead3f902aef5503f42ff7d149b44ceeb10bd64e5267833e0db22"
         },
         {
           "path": "docs/conversation.md",
@@ -262,15 +262,15 @@
       "kind": "authored",
       "sourcePath": "monarchy/__main__.py",
       "sha256": "0156851ef401136f9e2c58b25238b78efd49734d70317b18b690339f3ea2fd4f",
-      "sourceSha256": "1f34adc72d56b96e5e95cc53219a1181c8167540fe1d4d3b7e12ccdaa539aa4e",
+      "sourceSha256": "def770f42b290baf1174d3cbc2d3cb9c7c87f0129ad2da37878afef0b61d29b5",
       "derivedFrom": [
         {
           "path": "monarchy/__main__.py",
-          "sha256": "1f34adc72d56b96e5e95cc53219a1181c8167540fe1d4d3b7e12ccdaa539aa4e"
+          "sha256": "def770f42b290baf1174d3cbc2d3cb9c7c87f0129ad2da37878afef0b61d29b5"
         },
         {
           "path": "bin/monarchy.py",
-          "sha256": "03a6d21f91fcb249fd91c7cc979e50581fe864d65e86a523fbc54e9c0ca57e70"
+          "sha256": "d8fe63a726028f34559e6da3614e357cb451040062a664bf77d94b479a81dd52"
         },
         {
           "path": "docs/runtime.md",
@@ -282,11 +282,11 @@
         },
         {
           "path": "docs/configuration.md",
-          "sha256": "b23634d59fa63b15d8cf571a3c7992ffdb5f3333c70c7f26832c0450b450ac1a"
+          "sha256": "991d23f060cbead3f902aef5503f42ff7d149b44ceeb10bd64e5267833e0db22"
         },
         {
           "path": "monarchy/orders.py",
-          "sha256": "e4f301a17e304ce292bf8226a7173d2722ef1e641e282fe634953709303d36ac"
+          "sha256": "e9e0ba67090550a06a5dc66f675e73b89788b0c2c570274c345fa4df5130b179"
         }
       ]
     },

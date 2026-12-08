@@ -2,31 +2,52 @@
 
 Set Your Royal Preferences
 
-Give each role a standing preference once. For example, the Queen can use your time zone while a 00-Agent adds units to measurements in its reports. Both preferences belong in one private file.
+How long should a release approval last? Set the window once in your private profile. A project can shorten it, and each seat can see where the effective value came from.
 
-## Try a private profile
+## Choose a starting point
 
-From the Monarchy toolkit checkout, open `examples/preferences.json`. This versioned file sets a time zone for every role and a note for workers.
+Open `examples/preferences.json` in the Monarchy toolkit checkout. This example starts with the standard preset and gives consent a 43-minute lifetime. It also sets a shared time zone and gives workers a note about units.
 
 ```json
 {
   "version": 1,
   "settings": {
     "voice.zone": "Asia/Tokyo",
-    "orders.notes.worker": "Include the unit beside each measurement."
+    "orders.notes.worker": "Include the unit beside each measurement.",
+    "policy.preset": "standard",
+    "policy.production.validity_minutes": 43
   }
 }
 ```
 
-From the toolkit checkout, check the file, then compare the built-in time zone with the configured value.
+From the toolkit checkout, validate the file and ask which setting won.
 
 ```sh
 python3 bin/monarchy.py check --preferences examples/preferences.json
-python3 -m monarchy config show voice.zone
-python3 -m monarchy config show voice.zone --owner examples/preferences.json
+python3 -m monarchy config explain policy.production.validity_minutes --owner examples/preferences.json
 ```
 
-The check returns `"valid": true`. In the first preview, `voice.zone` has value `null` and layer `defaults`. The second shows `Asia/Tokyo` and layer `owner`. Settings you leave out keep their defaults. Limits and safety lists have their own merge rules.
+Look for `"valid": true` in the first result. The second reports a value of `43` and identifies the owner’s explicit setting. The standard preset supplies 90 minutes when you omit the override. You can also start from `cautious` or `ship-fast` and change individual settings.
+
+## Tighten a project requirement
+
+For a state-free preview, save the following JSON as `project-preview.json` in a scratch directory. From the toolkit checkout, set `PROJECT_PREVIEW` to that file’s path.
+
+```json
+{
+  "project.repository": "example/greenhouse",
+  "policy.production.validity_minutes": 12
+}
+```
+
+```sh
+python3 -m monarchy config explain policy.production.validity_minutes \
+  --owner examples/preferences.json --project "${PROJECT_PREVIEW:?}"
+```
+
+The effective window is now 12 minutes. The output lists the owner and project inputs. If a session asks for a longer window, the shorter requirement still wins. Spending caps work the same way. Required evidence accumulates across layers.
+
+Defaults, owner settings, project settings and session overrides are applied in that order. To loosen an unlocked requirement, the approved owner profile must name the repository, receiving layer, key and exact change. An owner lock rules out exceptions for that key. See the [risk settings and exception example](../docs/configuration.md#draft-risk-preferences).
 
 ## See what each role receives
 
@@ -37,7 +58,7 @@ python3 -m monarchy orders worker --owner examples/preferences.json
 python3 -m monarchy orders queen --owner examples/preferences.json
 ```
 
-Both outputs contain the time zone. Only the worker’s `text` contains the sentence about units. Use `orders.notes.queen` for the Queen’s own note. The Emissary’s note uses the stored key `orders.notes.secretary`; preview it with `orders emissary`. Omit `--owner` to see the built-in orders for any role. These previews leave your running agents alone.
+Both outputs contain the time zone. Only the worker’s `text` contains the sentence about units. Use `orders.notes.queen` for the Queen’s own note. Use `orders.notes.emissary` for the Emissary and preview it with `orders emissary`. Omit `--owner` to see the built-in orders for any role. These previews leave your running agents alone.
 
 ## Use the profile with your fleet
 
