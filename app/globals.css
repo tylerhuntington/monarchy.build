@@ -351,6 +351,10 @@ summary:focus-visible {
   font-size: 18px;
   align-self: flex-start;
 }
+svg.journal-symbol {
+  height: 1.6em;
+  flex-shrink: 0;
+}
 .journal-row strong {
   display: block;
   font-size: 12px;

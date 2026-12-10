@@ -3,6 +3,8 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
+  Diamond,
   MessageSquare,
   GitBranch,
   RotateCcw,
@@ -136,7 +138,12 @@ export default function Home() {
               <span className="journal-tag">scoped</span>
             </div>
             <div className="journal-row">
-              <span className="journal-symbol">◇</span>
+              <Diamond
+                className="journal-symbol"
+                size={12}
+                aria-hidden="true"
+                focusable="false"
+              />
               <div>
                 <strong>Decision</strong>
                 <span>A change in scope needs your call</span>
@@ -144,7 +151,12 @@ export default function Home() {
               <span className="journal-tag">to Queen</span>
             </div>
             <div className="journal-row">
-              <span className="journal-symbol">✓</span>
+              <Check
+                className="journal-symbol"
+                size={12}
+                aria-hidden="true"
+                focusable="false"
+              />
               <div>
                 <strong>Outcome</strong>
                 <span>What changed, what passed, and the proof</span>
