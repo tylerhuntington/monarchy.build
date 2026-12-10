@@ -164,6 +164,8 @@ summary:focus-visible {
 }
 .hero-copy {
   min-width: 0;
+  width: 100%;
+  container-type: inline-size;
 }
 .hero-eyebrow {
   display: flex;
@@ -180,7 +182,7 @@ summary:focus-visible {
   flex: none;
 }
 .hero h1 {
-  font-size: clamp(36px, 4vw, 54px);
+  font-size: clamp(1.25rem, 8.5cqi, 3.0625rem);
   line-height: 1.1;
   letter-spacing: -2.6px;
   font-weight: 550;
@@ -942,7 +944,6 @@ summary:focus-visible {
     justify-content: center;
   }
   .hero h1 {
-    font-size: 48px;
     letter-spacing: -2px;
   }
   .hero-description {
@@ -1043,7 +1044,7 @@ summary:focus-visible {
     margin-bottom: 18px;
   }
   .hero h1 {
-    font-size: clamp(32px, 8.8vw, 46px);
+    font-size: clamp(1.25rem, 8.4cqi, 3.0625rem);
     letter-spacing: -1.7px;
   }
   .hero-description {
