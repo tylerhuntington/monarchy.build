@@ -164,23 +164,11 @@ summary:focus-visible {
 }
 .hero-copy {
   min-width: 0;
-}
-.hero-eyebrow {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-family: var(--font-code), monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-.hero-eyebrow svg {
-  flex: none;
+  width: 100%;
+  container-type: inline-size;
 }
 .hero h1 {
-  font-size: clamp(36px, 4vw, 54px);
+  font-size: clamp(1.25rem, 8.5cqi, 3.0625rem);
   line-height: 1.1;
   letter-spacing: -2.6px;
   font-weight: 550;
@@ -937,12 +925,10 @@ summary:focus-visible {
   .hero-artwork {
     width: min(100%, 360px);
   }
-  .hero-eyebrow,
   .hero-actions {
     justify-content: center;
   }
   .hero h1 {
-    font-size: 48px;
     letter-spacing: -2px;
   }
   .hero-description {
@@ -1037,13 +1023,7 @@ summary:focus-visible {
   .hero-artwork {
     width: min(100%, 320px);
   }
-  .hero-eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.45px;
-    margin-bottom: 18px;
-  }
   .hero h1 {
-    font-size: clamp(32px, 8.8vw, 46px);
     letter-spacing: -1.7px;
   }
   .hero-description {
