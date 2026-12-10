@@ -140,7 +140,7 @@ export default function Home() {
             <div className="journal-row">
               <Diamond
                 className="journal-symbol"
-                size={12}
+                size="0.7em"
                 aria-hidden="true"
                 focusable="false"
               />
@@ -153,7 +153,7 @@ export default function Home() {
             <div className="journal-row">
               <Check
                 className="journal-symbol"
-                size={12}
+                size="0.7em"
                 aria-hidden="true"
                 focusable="false"
               />
