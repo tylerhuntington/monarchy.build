@@ -28,9 +28,13 @@ export default function Home() {
             />
           </div>
           <div className="hero-copy">
+            <div className="hero-eyebrow">
+              <Crown size={14} />
+              Royal orchestration for coding agents
+            </div>
             <h1 id="hero-heading">One thread to rule them all.</h1>
             <p className="hero-description">
-              Your agents deserve royal orchestration.
+              Let the crown feel the vibes.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/docs/quickstart/">
