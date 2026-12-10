@@ -138,12 +138,9 @@ export default function Home() {
               <span className="journal-tag">scoped</span>
             </div>
             <div className="journal-row">
-              <Diamond
-                className="journal-symbol"
-                size="0.7em"
-                aria-hidden="true"
-                focusable="false"
-              />
+              <span className="journal-symbol" data-glyph="◇" aria-hidden="true">
+                <Diamond size="100%" focusable="false" />
+              </span>
               <div>
                 <strong>Decision</strong>
                 <span>A change in scope needs your call</span>
@@ -151,12 +148,9 @@ export default function Home() {
               <span className="journal-tag">to Queen</span>
             </div>
             <div className="journal-row">
-              <Check
-                className="journal-symbol"
-                size="0.7em"
-                aria-hidden="true"
-                focusable="false"
-              />
+              <span className="journal-symbol" data-glyph="✓" aria-hidden="true">
+                <Check size="100%" focusable="false" />
+              </span>
               <div>
                 <strong>Outcome</strong>
                 <span>What changed, what passed, and the proof</span>

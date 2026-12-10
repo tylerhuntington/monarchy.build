@@ -351,9 +351,17 @@ summary:focus-visible {
   font-size: 18px;
   align-self: flex-start;
 }
-svg.journal-symbol {
-  height: 1.6em;
-  flex-shrink: 0;
+.journal-symbol[data-glyph] {
+  position: relative;
+}
+.journal-symbol[data-glyph]::before {
+  /* Preserve the original character’s width and line height in each font. */
+  content: attr(data-glyph);
+  visibility: hidden;
+}
+.journal-symbol > svg {
+  position: absolute;
+  inset: 0;
 }
 .journal-row strong {
   display: block;
