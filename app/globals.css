@@ -1024,6 +1024,7 @@ summary:focus-visible {
     width: min(100%, 320px);
   }
   .hero h1 {
+    font-size: clamp(1.25rem, 8.4cqi, 3.0625rem);
     letter-spacing: -1.7px;
   }
   .hero-description {
