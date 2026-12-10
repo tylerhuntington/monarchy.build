@@ -36,7 +36,7 @@ export default function Home() {
             </div>
             <h1 id="hero-heading">One thread to rule them all.</h1>
             <p className="hero-description">
-              Let the Crown rule the vibes.
+              Let the Crown feel the vibes.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/docs/quickstart/">
