@@ -112,18 +112,13 @@ export default function Home() {
         </section>
         <section className="under-hood page-width">
           <div className="under-hood-copy">
-            <span className="eyebrow">KEEP YOUR FLEET IN ORDER</span>
-            <h2>
-              A Crown is optional.
-              <br /> A paper trail isn’t.
-            </h2>
+            <h2>See what your agents are working on.</h2>
             <p>
-              Monarchy gives agents a way to record assignments, surface
-              decisions, and check what actually got done. Open the journal when
-              you want the details. Stay with the Queen when you don’t.
+              The journal shows who’s working on each task, which decisions need
+              your input, and what changed when the work was done.
             </p>
             <Link className="text-link" href="/docs/runtime/">
-              Look under the hood <ArrowRight size={15} />
+              How the journal works <ArrowRight size={15} />
             </Link>
           </div>
           <div className="journal-preview">
