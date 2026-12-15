@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/tylerhuntington/monarchy",
-  "revision": "68f52a6eed6c296f41cb52a76440ccee7f97d117",
+  "revision": "9867a006be63aaa0f932484b1d61c299dc9f9852",
   "documents": [
     {
       "slug": "introduction",
@@ -11,11 +11,11 @@
       "kind": "authored",
       "sourcePath": "README.md",
       "sha256": "1cc2b5d93743bba7a968f4e14a2923fdb8f1e365b0296965191bc771be5dc5e3",
-      "sourceSha256": "73592844d1f63a6e81e5e7bf520ec025681f3d3eaea45bec1c11cecd0e5301a1",
+      "sourceSha256": "df561fecdd2d2d1971de6848acb7e109e46de554417b2ca6bdf27b6d6aa3efb5",
       "derivedFrom": [
         {
           "path": "README.md",
-          "sha256": "73592844d1f63a6e81e5e7bf520ec025681f3d3eaea45bec1c11cecd0e5301a1"
+          "sha256": "df561fecdd2d2d1971de6848acb7e109e46de554417b2ca6bdf27b6d6aa3efb5"
         },
         {
           "path": "docs/how-it-works.md",
@@ -39,11 +39,55 @@
       "kind": "adapted",
       "sourcePath": "docs/quickstart.md",
       "sha256": "0d3a6a37169c9d7c4d9f6908ee67be095901b3fdaf85667effd37966953dc0c3",
-      "sourceSha256": "b65884968aaa200ef0029f48471f5aca99815b2bb0e5d2eb51e1f5f760c3f1d8",
+      "sourceSha256": "a7b9fc55e12cb6ad8c5aa60d3ed867fc3039cd6b8bf08444175e3fe5205d962a",
       "derivedFrom": [
         {
           "path": "docs/quickstart.md",
-          "sha256": "b65884968aaa200ef0029f48471f5aca99815b2bb0e5d2eb51e1f5f760c3f1d8"
+          "sha256": "a7b9fc55e12cb6ad8c5aa60d3ed867fc3039cd6b8bf08444175e3fe5205d962a"
+        }
+      ]
+    },
+    {
+      "slug": "personalize-your-emperor",
+      "title": "Personalize your emperor",
+      "description": "Set Your Royal Preferences",
+      "section": "Start here",
+      "kind": "authored",
+      "sourcePath": "monarchy/preferences.py",
+      "sha256": "4a192c7f0b5dacd47f70bfbcf4a952e28cfdf1d6a84e952701013284ded67b06",
+      "sourceSha256": "b8fcd658c0baf3ca93953bc3990eb7f8e35ca1b3e8ede9a67e967f469beb7ad2",
+      "derivedFrom": [
+        {
+          "path": "monarchy/preferences.py",
+          "sha256": "b8fcd658c0baf3ca93953bc3990eb7f8e35ca1b3e8ede9a67e967f469beb7ad2"
+        },
+        {
+          "path": "docs/configuration.md",
+          "sha256": "6587596001e1618aa3228bcfb590147b4577f868aca513093d97d9f1e66e6648"
+        },
+        {
+          "path": "monarchy/orders.py",
+          "sha256": "e9e0ba67090550a06a5dc66f675e73b89788b0c2c570274c345fa4df5130b179"
+        },
+        {
+          "path": "monarchy/config.py",
+          "sha256": "9ade50f17fd5f12e0fe6bdfa7283d8a282c455dd03b52a17d9fbe01159cab44b"
+        },
+        {
+          "path": "monarchy/__main__.py",
+          "sha256": "255e2dcacbaff3daa63446ada767de8671b739fa97e20c25fc8cb251ddc2c805"
+        },
+        {
+          "path": "bin/monarchy.py",
+          "sha256": "d8fe63a726028f34559e6da3614e357cb451040062a664bf77d94b479a81dd52"
+        },
+        {
+          "path": "examples/preferences.json",
+          "sha256": "63e6955fe5988297b319221ace77e12f0ef33c0c045ae2ae62d51d8533edddc9"
+        },
+        {
+          "path": ".monarchy/preferences.schema.json",
+          "sha256": "aa1d4470ca2b11f8f6123c6842dddadcc69128faf926d1d28923dc40bbf5e5be"
         }
       ]
     },
@@ -67,11 +111,11 @@
         },
         {
           "path": "roles/queen.md",
-          "sha256": "9b04926ce06b7f58f16ba7acbe12afa0fe7dd6680c14a9f8571f8c75c079ab1f"
+          "sha256": "a1e545a7b803701e424a633f89b99465cae0c147279c3caabaca6237e7a95fd6"
         },
         {
           "path": "docs/quickstart.md",
-          "sha256": "b65884968aaa200ef0029f48471f5aca99815b2bb0e5d2eb51e1f5f760c3f1d8"
+          "sha256": "a7b9fc55e12cb6ad8c5aa60d3ed867fc3039cd6b8bf08444175e3fe5205d962a"
         },
         {
           "path": "examples/royalty.json",
@@ -83,7 +127,7 @@
         },
         {
           "path": "docs/conductor.md",
-          "sha256": "9589d1bd9ca412499fdbfa42ce93120631a074b1324d62ccd1bf5b308a17ec91"
+          "sha256": "525575d8020f44d79c671a3b28f69714c14908234fb95645422d1ee93d021504"
         }
       ]
     },
@@ -106,7 +150,7 @@
         },
         {
           "path": "roles/emissary.md",
-          "sha256": "6141c804848ddc3969b01bfdf9cb21f78d942f0beedc7bf0cf59c0140481c9a9"
+          "sha256": "d33ba75a8554a2e210a495f51ee6f1d6292f03f543ad35db8481f27546900cdd"
         }
       ]
     },
@@ -147,7 +191,7 @@
         },
         {
           "path": "docs/configuration.md",
-          "sha256": "290c42654812109a0406011ff634abeccce8982ef8cf1146ce07a38c680194d7"
+          "sha256": "6587596001e1618aa3228bcfb590147b4577f868aca513093d97d9f1e66e6648"
         },
         {
           "path": "docs/conversation.md",
@@ -186,11 +230,11 @@
       "kind": "adapted",
       "sourcePath": "docs/conductor.md",
       "sha256": "081df8fd4f215259801562318fdb8df10f38ed5fd11526780c49de3d195d24ed",
-      "sourceSha256": "9589d1bd9ca412499fdbfa42ce93120631a074b1324d62ccd1bf5b308a17ec91",
+      "sourceSha256": "525575d8020f44d79c671a3b28f69714c14908234fb95645422d1ee93d021504",
       "derivedFrom": [
         {
           "path": "docs/conductor.md",
-          "sha256": "9589d1bd9ca412499fdbfa42ce93120631a074b1324d62ccd1bf5b308a17ec91"
+          "sha256": "525575d8020f44d79c671a3b28f69714c14908234fb95645422d1ee93d021504"
         }
       ]
     },
@@ -218,15 +262,15 @@
       "kind": "authored",
       "sourcePath": "monarchy/__main__.py",
       "sha256": "0156851ef401136f9e2c58b25238b78efd49734d70317b18b690339f3ea2fd4f",
-      "sourceSha256": "408ac259522b5e9bdc79260142460bfaf7ecf2569eaf582a923a7705fc0d55f2",
+      "sourceSha256": "255e2dcacbaff3daa63446ada767de8671b739fa97e20c25fc8cb251ddc2c805",
       "derivedFrom": [
         {
           "path": "monarchy/__main__.py",
-          "sha256": "408ac259522b5e9bdc79260142460bfaf7ecf2569eaf582a923a7705fc0d55f2"
+          "sha256": "255e2dcacbaff3daa63446ada767de8671b739fa97e20c25fc8cb251ddc2c805"
         },
         {
           "path": "bin/monarchy.py",
-          "sha256": "6796b457873a7f768773071b3018da594e38da196d12e8590409a3c4ed76cef0"
+          "sha256": "d8fe63a726028f34559e6da3614e357cb451040062a664bf77d94b479a81dd52"
         },
         {
           "path": "docs/runtime.md",
@@ -238,11 +282,11 @@
         },
         {
           "path": "docs/configuration.md",
-          "sha256": "290c42654812109a0406011ff634abeccce8982ef8cf1146ce07a38c680194d7"
+          "sha256": "6587596001e1618aa3228bcfb590147b4577f868aca513093d97d9f1e66e6648"
         },
         {
           "path": "monarchy/orders.py",
-          "sha256": "e4f301a17e304ce292bf8226a7173d2722ef1e641e282fe634953709303d36ac"
+          "sha256": "e9e0ba67090550a06a5dc66f675e73b89788b0c2c570274c345fa4df5130b179"
         }
       ]
     },
@@ -330,7 +374,7 @@
         },
         {
           "path": "docs/backlog.md",
-          "sha256": "e058c40542c91cc7e92bf2cd9a76fce6aa73a3a4dfe339921fc5102613f2c8dd"
+          "sha256": "1fb2dee6218b9da96789261eb25d3e4735d40f3f47d8babd2125f9284e9d033d"
         },
         {
           "path": "docs/prompt-hooks.md",
