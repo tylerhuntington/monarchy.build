@@ -1,4 +1,4 @@
-# Start Monarchy in your coding app
+# Quickstart
 
 Choose your app below. Select **Copy prompt** and send it as your first message.
 The agent prepares the Queen’s working files and runs the check for you.
