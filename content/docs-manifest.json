@@ -4,6 +4,47 @@
   "revision": "9867a006be63aaa0f932484b1d61c299dc9f9852",
   "documents": [
     {
+      "slug": "agent-environments",
+      "title": "Quickstart",
+      "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor (Local), Conductor Cloud or Orca.",
+      "previousHeadingIds": {
+        "quickstart": "start-monarchy-in-your-coding-app",
+        "codex-desktop": "codex",
+        "conductor-cloud": "conductor"
+      },
+      "section": "Start here",
+      "kind": "authored",
+      "sourcePath": "AGENTS.md",
+      "sha256": "1d0bb0abcba20e5710072bd52d663456b66a2e0e7c9de6ca9bc1ea093e85069b",
+      "sourceSha256": "0f646119b8d63c05572b75b31271b6721d4c46a282b83db078ba3ace8e81b104",
+      "derivedFrom": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "0f646119b8d63c05572b75b31271b6721d4c46a282b83db078ba3ace8e81b104"
+        },
+        {
+          "path": "roles/queen.md",
+          "sha256": "a1e545a7b803701e424a633f89b99465cae0c147279c3caabaca6237e7a95fd6"
+        },
+        {
+          "path": "docs/quickstart.md",
+          "sha256": "a7b9fc55e12cb6ad8c5aa60d3ed867fc3039cd6b8bf08444175e3fe5205d962a"
+        },
+        {
+          "path": "examples/royalty.json",
+          "sha256": "711a8e2188c1dd40d9b68839dff69fd5bcdcdec1048600803567263d441a33e4"
+        },
+        {
+          "path": "docs/runtime.md",
+          "sha256": "c2a71f3d37a9727b982f79dc25db8422a3bf984377a1eb11f54bd243b314f737"
+        },
+        {
+          "path": "docs/conductor.md",
+          "sha256": "525575d8020f44d79c671a3b28f69714c14908234fb95645422d1ee93d021504"
+        }
+      ]
+    },
+    {
       "slug": "introduction",
       "title": "Welcome to Monarchy",
       "description": "Keep calm and DM the Queen.",
@@ -88,46 +129,6 @@
         {
           "path": ".monarchy/preferences.schema.json",
           "sha256": "aa1d4470ca2b11f8f6123c6842dddadcc69128faf926d1d28923dc40bbf5e5be"
-        }
-      ]
-    },
-    {
-      "slug": "agent-environments",
-      "title": "Start Monarchy in your coding app",
-      "description": "Copy a setup prompt for Claude Desktop, Codex Desktop, T3 Code, Conductor (Local), Conductor Cloud or Orca.",
-      "previousHeadingIds": {
-        "codex-desktop": "codex",
-        "conductor-cloud": "conductor"
-      },
-      "section": "Start here",
-      "kind": "authored",
-      "sourcePath": "AGENTS.md",
-      "sha256": "55a0e515cb6c9b34efc3fc9a69401d24e3c757a7c91e65d97d3720a2a5065632",
-      "sourceSha256": "0f646119b8d63c05572b75b31271b6721d4c46a282b83db078ba3ace8e81b104",
-      "derivedFrom": [
-        {
-          "path": "AGENTS.md",
-          "sha256": "0f646119b8d63c05572b75b31271b6721d4c46a282b83db078ba3ace8e81b104"
-        },
-        {
-          "path": "roles/queen.md",
-          "sha256": "a1e545a7b803701e424a633f89b99465cae0c147279c3caabaca6237e7a95fd6"
-        },
-        {
-          "path": "docs/quickstart.md",
-          "sha256": "a7b9fc55e12cb6ad8c5aa60d3ed867fc3039cd6b8bf08444175e3fe5205d962a"
-        },
-        {
-          "path": "examples/royalty.json",
-          "sha256": "711a8e2188c1dd40d9b68839dff69fd5bcdcdec1048600803567263d441a33e4"
-        },
-        {
-          "path": "docs/runtime.md",
-          "sha256": "c2a71f3d37a9727b982f79dc25db8422a3bf984377a1eb11f54bd243b314f737"
-        },
-        {
-          "path": "docs/conductor.md",
-          "sha256": "525575d8020f44d79c671a3b28f69714c14908234fb95645422d1ee93d021504"
         }
       ]
     },
